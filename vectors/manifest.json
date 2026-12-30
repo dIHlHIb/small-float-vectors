@@ -1,0 +1,3641 @@
+{
+  "formats": {
+    "bf16": {
+      "bias": 127,
+      "layout": "ieee",
+      "m": 7,
+      "mx": false,
+      "name": "bf16",
+      "top": 32639,
+      "width": 16
+    },
+    "fp16": {
+      "bias": 15,
+      "layout": "ieee",
+      "m": 10,
+      "mx": false,
+      "name": "fp16",
+      "top": 31743,
+      "width": 16
+    },
+    "fp32": {
+      "bias": 127,
+      "layout": "ieee",
+      "m": 23,
+      "mx": false,
+      "name": "fp32",
+      "top": 2139095039,
+      "width": 32
+    },
+    "fpnew_e4m3": {
+      "bias": 7,
+      "layout": "ieee",
+      "m": 3,
+      "mx": false,
+      "name": "fpnew_e4m3",
+      "top": 119,
+      "width": 8
+    },
+    "fpnew_e5m2": {
+      "bias": 15,
+      "layout": "ieee",
+      "m": 2,
+      "mx": false,
+      "name": "fpnew_e5m2",
+      "top": 123,
+      "width": 8
+    },
+    "mx_e2m1": {
+      "bias": 1,
+      "layout": "finite",
+      "m": 1,
+      "mx": true,
+      "name": "mx_e2m1",
+      "top": 7,
+      "width": 4
+    },
+    "mx_e2m3": {
+      "bias": 1,
+      "layout": "finite",
+      "m": 3,
+      "mx": true,
+      "name": "mx_e2m3",
+      "top": 31,
+      "width": 6
+    },
+    "mx_e3m2": {
+      "bias": 3,
+      "layout": "finite",
+      "m": 2,
+      "mx": true,
+      "name": "mx_e3m2",
+      "top": 31,
+      "width": 6
+    },
+    "mx_e4m3": {
+      "bias": 7,
+      "layout": "last_nan",
+      "m": 3,
+      "mx": true,
+      "name": "mx_e4m3",
+      "top": 126,
+      "width": 8
+    },
+    "mx_e5m2": {
+      "bias": 15,
+      "layout": "ieee",
+      "m": 2,
+      "mx": true,
+      "name": "mx_e5m2",
+      "top": 123,
+      "width": 8
+    },
+    "mx_int8": {
+      "bias": 0,
+      "layout": "fixed",
+      "m": 0,
+      "mx": true,
+      "name": "mx_int8",
+      "top": 127,
+      "width": 8
+    }
+  },
+  "fp32_inputs": {
+    "bytes": 88280,
+    "count": 22070,
+    "file": "fp32-inputs.gz",
+    "gzip_bytes": 46380,
+    "sha256": "277d54ec1f54550b3e2ae211683c5927d8195c0445a2da7709e54261e05a14b6"
+  },
+  "modes": [
+    "RNE",
+    "RTZ",
+    "RDN",
+    "RUP",
+    "RMM",
+    "ROD"
+  ],
+  "mx_revision": "1.0",
+  "scalar": [
+    {
+      "bytes": 1179648,
+      "coverage": {
+        "inf": 2,
+        "negative_zero": 1,
+        "positive_zero": 1,
+        "qnan": 1024,
+        "snan": 1022
+      },
+      "dst": "fp16",
+      "file": "scalar-fp16-fp16-IEEE.gz",
+      "flag_masks": {
+        "0": 387084,
+        "16": 6132
+      },
+      "gzip_bytes": 96335,
+      "policy": "IEEE",
+      "records": 393216,
+      "sha256": "dfafc87c5a638076525aff9a98b08b06080889bd435c76d33f961c6676aec282",
+      "src": "fp16"
+    },
+    {
+      "bytes": 1179648,
+      "coverage": {
+        "inf": 2,
+        "negative_zero": 1,
+        "positive_zero": 1,
+        "qnan": 128,
+        "snan": 126,
+        "sticky_only": 26112,
+        "tie_even_lower": 128,
+        "tie_odd_lower": 128,
+        "zero_minsub_tie": 2
+      },
+      "dst": "fp16",
+      "file": "scalar-bf16-fp16-IEEE.gz",
+      "flag_masks": {
+        "0": 53004,
+        "16": 756,
+        "3": 167424,
+        "5": 172032
+      },
+      "gzip_bytes": 17369,
+      "policy": "IEEE",
+      "records": 393216,
+      "sha256": "4c6eda0603cb44cfb5f27f9b71229701e2456d02d5df8d995eba97f766303a0f",
+      "src": "bf16"
+    },
+    {
+      "bytes": 4608,
+      "coverage": {
+        "inf": 2,
+        "negative_zero": 1,
+        "positive_zero": 1,
+        "qnan": 4,
+        "snan": 2
+      },
+      "dst": "fp16",
+      "file": "scalar-fpnew_e5m2-fp16-IEEE.gz",
+      "flag_masks": {
+        "0": 1524,
+        "16": 12
+      },
+      "gzip_bytes": 441,
+      "policy": "IEEE",
+      "records": 1536,
+      "sha256": "c1dd60c8f0643ae202b4361afd8e3f2125e34edd6acf3933cb68b193585338e3",
+      "src": "fpnew_e5m2"
+    },
+    {
+      "bytes": 4608,
+      "coverage": {
+        "inf": 2,
+        "negative_zero": 1,
+        "positive_zero": 1,
+        "qnan": 8,
+        "snan": 6
+      },
+      "dst": "fp16",
+      "file": "scalar-fpnew_e4m3-fp16-IEEE.gz",
+      "flag_masks": {
+        "0": 1500,
+        "16": 36
+      },
+      "gzip_bytes": 430,
+      "policy": "IEEE",
+      "records": 1536,
+      "sha256": "786104b6bec65d155e60c6c6c8e4d975325b9f112694f04345c483e06f855b65",
+      "src": "fpnew_e4m3"
+    },
+    {
+      "bytes": 4608,
+      "coverage": {
+        "inf": 2,
+        "negative_zero": 1,
+        "positive_zero": 1,
+        "qnan": 4,
+        "snan": 2
+      },
+      "dst": "fp16",
+      "file": "scalar-mx_e5m2-fp16-IEEE.gz",
+      "flag_masks": {
+        "0": 1524,
+        "16": 12
+      },
+      "gzip_bytes": 441,
+      "policy": "IEEE",
+      "records": 1536,
+      "sha256": "c1dd60c8f0643ae202b4361afd8e3f2125e34edd6acf3933cb68b193585338e3",
+      "src": "mx_e5m2"
+    },
+    {
+      "bytes": 4608,
+      "coverage": {
+        "negative_zero": 1,
+        "positive_zero": 1,
+        "qnan": 2
+      },
+      "dst": "fp16",
+      "file": "scalar-mx_e4m3-fp16-IEEE.gz",
+      "flag_masks": {
+        "0": 1536
+      },
+      "gzip_bytes": 438,
+      "policy": "IEEE",
+      "records": 1536,
+      "sha256": "52adf88b5dcccb7ec0c5bb46ec03962573b8174dafc0c681aee9b3daf6bbbc91",
+      "src": "mx_e4m3"
+    },
+    {
+      "bytes": 1152,
+      "coverage": {
+        "negative_zero": 1,
+        "positive_zero": 1
+      },
+      "dst": "fp16",
+      "file": "scalar-mx_e3m2-fp16-IEEE.gz",
+      "flag_masks": {
+        "0": 384
+      },
+      "gzip_bytes": 131,
+      "policy": "IEEE",
+      "records": 384,
+      "sha256": "eaf252ad02f8524afc73634d3944d61b5a1dd43323ef616bdfec2d2e2eb986b5",
+      "src": "mx_e3m2"
+    },
+    {
+      "bytes": 1152,
+      "coverage": {
+        "negative_zero": 1,
+        "positive_zero": 1
+      },
+      "dst": "fp16",
+      "file": "scalar-mx_e2m3-fp16-IEEE.gz",
+      "flag_masks": {
+        "0": 384
+      },
+      "gzip_bytes": 136,
+      "policy": "IEEE",
+      "records": 384,
+      "sha256": "02ece96e13cf06d02f8db0bcbb4ed439fce5dedbb9b5916c9032f81c01bb0198",
+      "src": "mx_e2m3"
+    },
+    {
+      "bytes": 288,
+      "coverage": {
+        "negative_zero": 1,
+        "positive_zero": 1
+      },
+      "dst": "fp16",
+      "file": "scalar-mx_e2m1-fp16-IEEE.gz",
+      "flag_masks": {
+        "0": 96
+      },
+      "gzip_bytes": 62,
+      "policy": "IEEE",
+      "records": 96,
+      "sha256": "f98de6d9cfbb76eca95311a307516e5b73285187f0ffe8a7eeb137bf1df1f3a7",
+      "src": "mx_e2m1"
+    },
+    {
+      "bytes": 4608,
+      "coverage": {
+        "positive_zero": 1
+      },
+      "dst": "fp16",
+      "file": "scalar-mx_int8-fp16-IEEE.gz",
+      "flag_masks": {
+        "0": 1536
+      },
+      "gzip_bytes": 390,
+      "policy": "IEEE",
+      "records": 1536,
+      "sha256": "24ec25e054312b9d3bbed13e4464a5ca4743541e4c7aa0a3148e7d7de5ffa8eb",
+      "src": "mx_int8"
+    },
+    {
+      "bytes": 397260,
+      "coverage": {
+        "UF_at_min_normal_results": 18,
+        "inf": 2,
+        "negative_zero": 1,
+        "overflow_tie": 2,
+        "positive_zero": 1,
+        "qnan": 26,
+        "snan": 58,
+        "sticky_only": 12506,
+        "subnormal_normal_tie": 2,
+        "tie_even_lower": 292,
+        "tie_odd_lower": 12,
+        "zero_minsub_tie": 2
+      },
+      "dst": "fp16",
+      "file": "scalar-fp32-fp16-IEEE.gz",
+      "flag_masks": {
+        "0": 3684,
+        "1": 12674,
+        "16": 348,
+        "3": 57860,
+        "5": 57854
+      },
+      "gzip_bytes": 10261,
+      "policy": "IEEE",
+      "records": 132420,
+      "sha256": "1143168475de8a35da6603d5b29841cecf8b25d63ed2992882eaedd15154daea",
+      "src": "fp32"
+    },
+    {
+      "bytes": 1179648,
+      "coverage": {
+        "binade_tie": 64,
+        "inf": 2,
+        "negative_zero": 1,
+        "positive_zero": 1,
+        "qnan": 1024,
+        "snan": 1022,
+        "sticky_only": 7680,
+        "tie_even_lower": 4096,
+        "tie_odd_lower": 4096
+      },
+      "dst": "bf16",
+      "file": "scalar-fp16-bf16-IEEE.gz",
+      "flag_masks": {
+        "0": 58380,
+        "1": 328704,
+        "16": 6132
+      },
+      "gzip_bytes": 77918,
+      "policy": "IEEE",
+      "records": 393216,
+      "sha256": "f81bda09fee18d32ef9ef92d0dc6901a6567b26aba44c052d3360c3e62622060",
+      "src": "fp16"
+    },
+    {
+      "bytes": 1179648,
+      "coverage": {
+        "inf": 2,
+        "negative_zero": 1,
+        "positive_zero": 1,
+        "qnan": 128,
+        "snan": 126
+      },
+      "dst": "bf16",
+      "file": "scalar-bf16-bf16-IEEE.gz",
+      "flag_masks": {
+        "0": 392460,
+        "16": 756
+      },
+      "gzip_bytes": 98877,
+      "policy": "IEEE",
+      "records": 393216,
+      "sha256": "5e9d351b29fcdcdfac1af1357223e9b2c2dc6cad42c3f41dc4eff924d98a8a00",
+      "src": "bf16"
+    },
+    {
+      "bytes": 4608,
+      "coverage": {
+        "inf": 2,
+        "negative_zero": 1,
+        "positive_zero": 1,
+        "qnan": 4,
+        "snan": 2
+      },
+      "dst": "bf16",
+      "file": "scalar-fpnew_e5m2-bf16-IEEE.gz",
+      "flag_masks": {
+        "0": 1524,
+        "16": 12
+      },
+      "gzip_bytes": 358,
+      "policy": "IEEE",
+      "records": 1536,
+      "sha256": "776e7643081e8c6ec244fac4806ff981a94f8fb8d4c0064302559958232fdefc",
+      "src": "fpnew_e5m2"
+    },
+    {
+      "bytes": 4608,
+      "coverage": {
+        "inf": 2,
+        "negative_zero": 1,
+        "positive_zero": 1,
+        "qnan": 8,
+        "snan": 6
+      },
+      "dst": "bf16",
+      "file": "scalar-fpnew_e4m3-bf16-IEEE.gz",
+      "flag_masks": {
+        "0": 1500,
+        "16": 36
+      },
+      "gzip_bytes": 357,
+      "policy": "IEEE",
+      "records": 1536,
+      "sha256": "b92be03db4256cabb96a4875369ce2363717283d0debfc95c579c3878d32c577",
+      "src": "fpnew_e4m3"
+    },
+    {
+      "bytes": 4608,
+      "coverage": {
+        "inf": 2,
+        "negative_zero": 1,
+        "positive_zero": 1,
+        "qnan": 4,
+        "snan": 2
+      },
+      "dst": "bf16",
+      "file": "scalar-mx_e5m2-bf16-IEEE.gz",
+      "flag_masks": {
+        "0": 1524,
+        "16": 12
+      },
+      "gzip_bytes": 358,
+      "policy": "IEEE",
+      "records": 1536,
+      "sha256": "776e7643081e8c6ec244fac4806ff981a94f8fb8d4c0064302559958232fdefc",
+      "src": "mx_e5m2"
+    },
+    {
+      "bytes": 4608,
+      "coverage": {
+        "negative_zero": 1,
+        "positive_zero": 1,
+        "qnan": 2
+      },
+      "dst": "bf16",
+      "file": "scalar-mx_e4m3-bf16-IEEE.gz",
+      "flag_masks": {
+        "0": 1536
+      },
+      "gzip_bytes": 357,
+      "policy": "IEEE",
+      "records": 1536,
+      "sha256": "8bba18edcfaa0371db5d49550360aeaf331e2414a2789e9d8cbc6e645d4fc0fa",
+      "src": "mx_e4m3"
+    },
+    {
+      "bytes": 1152,
+      "coverage": {
+        "negative_zero": 1,
+        "positive_zero": 1
+      },
+      "dst": "bf16",
+      "file": "scalar-mx_e3m2-bf16-IEEE.gz",
+      "flag_masks": {
+        "0": 384
+      },
+      "gzip_bytes": 119,
+      "policy": "IEEE",
+      "records": 384,
+      "sha256": "120946f2f358a4cea2d8c9b0d6d5c736e575e58d826cda07e1d1a427bd5bb404",
+      "src": "mx_e3m2"
+    },
+    {
+      "bytes": 1152,
+      "coverage": {
+        "negative_zero": 1,
+        "positive_zero": 1
+      },
+      "dst": "bf16",
+      "file": "scalar-mx_e2m3-bf16-IEEE.gz",
+      "flag_masks": {
+        "0": 384
+      },
+      "gzip_bytes": 128,
+      "policy": "IEEE",
+      "records": 384,
+      "sha256": "1215dd0e8cbc2a36e1890cd277c80741b4596cbd2fa6ec7bf4004876bbe51780",
+      "src": "mx_e2m3"
+    },
+    {
+      "bytes": 288,
+      "coverage": {
+        "negative_zero": 1,
+        "positive_zero": 1
+      },
+      "dst": "bf16",
+      "file": "scalar-mx_e2m1-bf16-IEEE.gz",
+      "flag_masks": {
+        "0": 96
+      },
+      "gzip_bytes": 54,
+      "policy": "IEEE",
+      "records": 96,
+      "sha256": "6b781f64b2e52686d2cd1cad083a6a4acb0bc92cb6db3ba17c6ed3be007f0976",
+      "src": "mx_e2m1"
+    },
+    {
+      "bytes": 4608,
+      "coverage": {
+        "positive_zero": 1
+      },
+      "dst": "bf16",
+      "file": "scalar-mx_int8-bf16-IEEE.gz",
+      "flag_masks": {
+        "0": 1536
+      },
+      "gzip_bytes": 450,
+      "policy": "IEEE",
+      "records": 1536,
+      "sha256": "d9ff878735ed6988c3330e6ad0f9257aac11b73e93463f3e57585cbd9810536b",
+      "src": "mx_int8"
+    },
+    {
+      "bytes": 397260,
+      "coverage": {
+        "UF_at_min_normal_results": 18,
+        "inf": 2,
+        "negative_zero": 1,
+        "overflow_tie": 2,
+        "positive_zero": 1,
+        "qnan": 26,
+        "snan": 58,
+        "sticky_only": 7224,
+        "subnormal_normal_tie": 2,
+        "tie_even_lower": 510,
+        "tie_odd_lower": 4,
+        "zero_minsub_tie": 2
+      },
+      "dst": "bf16",
+      "file": "scalar-fp32-bf16-IEEE.gz",
+      "flag_masks": {
+        "0": 18564,
+        "1": 112992,
+        "16": 348,
+        "3": 488,
+        "5": 28
+      },
+      "gzip_bytes": 48614,
+      "policy": "IEEE",
+      "records": 132420,
+      "sha256": "eaa1d9d38946a85c04da920162a9d968a38fd957d7ea57d83ed8aff3dff0a112",
+      "src": "fp32"
+    },
+    {
+      "bytes": 786432,
+      "coverage": {
+        "UF_at_min_normal_results": 512,
+        "binade_tie": 58,
+        "inf": 2,
+        "negative_zero": 1,
+        "overflow_tie": 2,
+        "positive_zero": 1,
+        "qnan": 1024,
+        "snan": 1022,
+        "sticky_only": 15624,
+        "subnormal_normal_tie": 2,
+        "tie_even_lower": 124,
+        "tie_odd_lower": 124,
+        "zero_minsub_tie": 2
+      },
+      "dst": "fpnew_e5m2",
+      "file": "scalar-fp16-fpnew_e5m2-IEEE.gz",
+      "flag_masks": {
+        "0": 7644,
+        "1": 366688,
+        "16": 6132,
+        "3": 11730,
+        "5": 1022
+      },
+      "gzip_bytes": 4107,
+      "policy": "IEEE",
+      "records": 393216,
+      "sha256": "be1b7991d07abed6df49dff9c99f1a678649b564d9298b4484c3e10b54bf4ce9",
+      "src": "fp16"
+    },
+    {
+      "bytes": 786432,
+      "coverage": {
+        "UF_at_min_normal_results": 128,
+        "binade_tie": 58,
+        "inf": 2,
+        "negative_zero": 1,
+        "overflow_tie": 2,
+        "positive_zero": 1,
+        "qnan": 128,
+        "snan": 126,
+        "sticky_only": 35976,
+        "subnormal_normal_tie": 2,
+        "tie_even_lower": 572,
+        "tie_odd_lower": 572,
+        "zero_minsub_tie": 2
+      },
+      "dst": "fpnew_e5m2",
+      "file": "scalar-bf16-fpnew_e5m2-IEEE.gz",
+      "flag_masks": {
+        "0": 2268,
+        "1": 44640,
+        "16": 756,
+        "3": 173394,
+        "5": 172158
+      },
+      "gzip_bytes": 4186,
+      "policy": "IEEE",
+      "records": 393216,
+      "sha256": "241941dcdbee7024537739b477eec8a97b908dcf2e0bd9aa361b2f31398ef999",
+      "src": "bf16"
+    },
+    {
+      "bytes": 3072,
+      "coverage": {
+        "inf": 2,
+        "negative_zero": 1,
+        "positive_zero": 1,
+        "qnan": 4,
+        "snan": 2
+      },
+      "dst": "fpnew_e5m2",
+      "file": "scalar-fpnew_e5m2-fpnew_e5m2-IEEE.gz",
+      "flag_masks": {
+        "0": 1524,
+        "16": 12
+      },
+      "gzip_bytes": 440,
+      "policy": "IEEE",
+      "records": 1536,
+      "sha256": "7451fb537c3073bda328472d25cfa93c228aed6cf17b9fdc145004342b4e7549",
+      "src": "fpnew_e5m2"
+    },
+    {
+      "bytes": 3072,
+      "coverage": {
+        "binade_tie": 28,
+        "inf": 2,
+        "negative_zero": 1,
+        "positive_zero": 1,
+        "qnan": 8,
+        "snan": 6,
+        "tie_even_lower": 56,
+        "tie_odd_lower": 56
+      },
+      "dst": "fpnew_e5m2",
+      "file": "scalar-fpnew_e4m3-fpnew_e5m2-IEEE.gz",
+      "flag_masks": {
+        "0": 828,
+        "1": 672,
+        "16": 36
+      },
+      "gzip_bytes": 678,
+      "policy": "IEEE",
+      "records": 1536,
+      "sha256": "6354ef73c021ca42354311323654196a65a8f58f35444a10f370de643f989976",
+      "src": "fpnew_e4m3"
+    },
+    {
+      "bytes": 3072,
+      "coverage": {
+        "inf": 2,
+        "negative_zero": 1,
+        "positive_zero": 1,
+        "qnan": 4,
+        "snan": 2
+      },
+      "dst": "fpnew_e5m2",
+      "file": "scalar-mx_e5m2-fpnew_e5m2-IEEE.gz",
+      "flag_masks": {
+        "0": 1524,
+        "16": 12
+      },
+      "gzip_bytes": 440,
+      "policy": "IEEE",
+      "records": 1536,
+      "sha256": "7451fb537c3073bda328472d25cfa93c228aed6cf17b9fdc145004342b4e7549",
+      "src": "mx_e5m2"
+    },
+    {
+      "bytes": 3072,
+      "coverage": {
+        "binade_tie": 28,
+        "negative_zero": 1,
+        "positive_zero": 1,
+        "qnan": 2,
+        "tie_even_lower": 60,
+        "tie_odd_lower": 58
+      },
+      "dst": "fpnew_e5m2",
+      "file": "scalar-mx_e4m3-fpnew_e5m2-IEEE.gz",
+      "flag_masks": {
+        "0": 828,
+        "1": 708
+      },
+      "gzip_bytes": 692,
+      "policy": "IEEE",
+      "records": 1536,
+      "sha256": "b27cab410ef3228bda87de121aa1bc35435af4f2299ff902a482834e3b55d8c7",
+      "src": "mx_e4m3"
+    },
+    {
+      "bytes": 768,
+      "coverage": {
+        "negative_zero": 1,
+        "positive_zero": 1
+      },
+      "dst": "fpnew_e5m2",
+      "file": "scalar-mx_e3m2-fpnew_e5m2-IEEE.gz",
+      "flag_masks": {
+        "0": 384
+      },
+      "gzip_bytes": 130,
+      "policy": "IEEE",
+      "records": 384,
+      "sha256": "594a242b87e02272d19b926126648b21cca19b45479ac7651e8bebef2002e198",
+      "src": "mx_e3m2"
+    },
+    {
+      "bytes": 768,
+      "coverage": {
+        "binade_tie": 6,
+        "negative_zero": 1,
+        "positive_zero": 1,
+        "tie_even_lower": 12,
+        "tie_odd_lower": 12
+      },
+      "dst": "fpnew_e5m2",
+      "file": "scalar-mx_e2m3-fpnew_e5m2-IEEE.gz",
+      "flag_masks": {
+        "0": 240,
+        "1": 144
+      },
+      "gzip_bytes": 196,
+      "policy": "IEEE",
+      "records": 384,
+      "sha256": "f2f2f40d81ae2304a2bd91de1ce6e183a540cae381e06c20b4c532ba56fc945b",
+      "src": "mx_e2m3"
+    },
+    {
+      "bytes": 192,
+      "coverage": {
+        "negative_zero": 1,
+        "positive_zero": 1
+      },
+      "dst": "fpnew_e5m2",
+      "file": "scalar-mx_e2m1-fpnew_e5m2-IEEE.gz",
+      "flag_masks": {
+        "0": 96
+      },
+      "gzip_bytes": 61,
+      "policy": "IEEE",
+      "records": 96,
+      "sha256": "128f07c056a84fd091717e497284f3ab5266658f323981342854b52a68c0b076",
+      "src": "mx_e2m1"
+    },
+    {
+      "bytes": 3072,
+      "coverage": {
+        "binade_tie": 8,
+        "positive_zero": 1,
+        "sticky_only": 32,
+        "tie_even_lower": 16,
+        "tie_odd_lower": 16
+      },
+      "dst": "fpnew_e5m2",
+      "file": "scalar-mx_int8-fpnew_e5m2-IEEE.gz",
+      "flag_masks": {
+        "0": 288,
+        "1": 1248
+      },
+      "gzip_bytes": 346,
+      "policy": "IEEE",
+      "records": 1536,
+      "sha256": "6e88b4b9d70c3cfacb6332f9b51bb98ac0d703e1b54a2db6e451d52a33cea559",
+      "src": "mx_int8"
+    },
+    {
+      "bytes": 264840,
+      "coverage": {
+        "UF_at_min_normal_results": 32,
+        "inf": 2,
+        "negative_zero": 1,
+        "overflow_tie": 2,
+        "positive_zero": 1,
+        "qnan": 26,
+        "snan": 58,
+        "sticky_only": 14948,
+        "subnormal_normal_tie": 2,
+        "tie_even_lower": 288,
+        "tie_odd_lower": 6,
+        "zero_minsub_tie": 2
+      },
+      "dst": "fpnew_e5m2",
+      "file": "scalar-fp32-fpnew_e5m2-IEEE.gz",
+      "flag_masks": {
+        "0": 1656,
+        "1": 14170,
+        "16": 348,
+        "3": 58330,
+        "5": 57916
+      },
+      "gzip_bytes": 3203,
+      "policy": "IEEE",
+      "records": 132420,
+      "sha256": "831bb00b35bc591cdca7b3b80078682128b1432865f42711e4a49c4351477101",
+      "src": "fp32"
+    },
+    {
+      "bytes": 786432,
+      "coverage": {
+        "UF_at_min_normal_results": 512,
+        "binade_tie": 26,
+        "inf": 2,
+        "negative_zero": 1,
+        "overflow_tie": 2,
+        "positive_zero": 1,
+        "qnan": 1024,
+        "snan": 1022,
+        "sticky_only": 20624,
+        "subnormal_normal_tie": 2,
+        "tie_even_lower": 184,
+        "tie_odd_lower": 184,
+        "zero_minsub_tie": 2
+      },
+      "dst": "fpnew_e4m3",
+      "file": "scalar-fp16-fpnew_e4m3-IEEE.gz",
+      "flag_masks": {
+        "0": 7596,
+        "1": 170688,
+        "16": 6132,
+        "3": 109986,
+        "5": 98814
+      },
+      "gzip_bytes": 4045,
+      "policy": "IEEE",
+      "records": 393216,
+      "sha256": "853f723b0cf18dd4441de0d4798ee61d3ce8a95f571b7503e625371eaec6ee23",
+      "src": "fp16"
+    },
+    {
+      "bytes": 786432,
+      "coverage": {
+        "UF_at_min_normal_results": 64,
+        "binade_tie": 26,
+        "inf": 2,
+        "negative_zero": 1,
+        "overflow_tie": 2,
+        "positive_zero": 1,
+        "qnan": 128,
+        "snan": 126,
+        "sticky_only": 36304,
+        "subnormal_normal_tie": 2,
+        "tie_even_lower": 1080,
+        "tie_odd_lower": 1080,
+        "zero_minsub_tie": 2
+      },
+      "dst": "fpnew_e4m3",
+      "file": "scalar-bf16-fpnew_e4m3-IEEE.gz",
+      "flag_masks": {
+        "0": 2220,
+        "1": 20160,
+        "16": 756,
+        "3": 185698,
+        "5": 184382
+      },
+      "gzip_bytes": 4195,
+      "policy": "IEEE",
+      "records": 393216,
+      "sha256": "e1604459af3e5168b8cc5ccebb6ce17e4f1ccf3a56e0f7b95f78cd6fcbee4c8f",
+      "src": "bf16"
+    },
+    {
+      "bytes": 3072,
+      "coverage": {
+        "inf": 2,
+        "negative_zero": 1,
+        "positive_zero": 1,
+        "qnan": 4,
+        "snan": 2,
+        "sticky_only": 30,
+        "tie_even_lower": 4,
+        "tie_odd_lower": 4,
+        "zero_minsub_tie": 2
+      },
+      "dst": "fpnew_e4m3",
+      "file": "scalar-fpnew_e5m2-fpnew_e4m3-IEEE.gz",
+      "flag_masks": {
+        "0": 804,
+        "16": 12,
+        "3": 336,
+        "5": 384
+      },
+      "gzip_bytes": 365,
+      "policy": "IEEE",
+      "records": 1536,
+      "sha256": "80f28418e3e42000e76e1fe8255f680000bcd8bf08caf653f388e746832b288d",
+      "src": "fpnew_e5m2"
+    },
+    {
+      "bytes": 3072,
+      "coverage": {
+        "inf": 2,
+        "negative_zero": 1,
+        "positive_zero": 1,
+        "qnan": 8,
+        "snan": 6
+      },
+      "dst": "fpnew_e4m3",
+      "file": "scalar-fpnew_e4m3-fpnew_e4m3-IEEE.gz",
+      "flag_masks": {
+        "0": 1500,
+        "16": 36
+      },
+      "gzip_bytes": 432,
+      "policy": "IEEE",
+      "records": 1536,
+      "sha256": "7b22762f3782cb998402587df792d2275468a204baee4147c0e94f4a4bfdba6e",
+      "src": "fpnew_e4m3"
+    },
+    {
+      "bytes": 3072,
+      "coverage": {
+        "inf": 2,
+        "negative_zero": 1,
+        "positive_zero": 1,
+        "qnan": 4,
+        "snan": 2,
+        "sticky_only": 30,
+        "tie_even_lower": 4,
+        "tie_odd_lower": 4,
+        "zero_minsub_tie": 2
+      },
+      "dst": "fpnew_e4m3",
+      "file": "scalar-mx_e5m2-fpnew_e4m3-IEEE.gz",
+      "flag_masks": {
+        "0": 804,
+        "16": 12,
+        "3": 336,
+        "5": 384
+      },
+      "gzip_bytes": 365,
+      "policy": "IEEE",
+      "records": 1536,
+      "sha256": "80f28418e3e42000e76e1fe8255f680000bcd8bf08caf653f388e746832b288d",
+      "src": "mx_e5m2"
+    },
+    {
+      "bytes": 3072,
+      "coverage": {
+        "negative_zero": 1,
+        "positive_zero": 1,
+        "qnan": 2
+      },
+      "dst": "fpnew_e4m3",
+      "file": "scalar-mx_e4m3-fpnew_e4m3-IEEE.gz",
+      "flag_masks": {
+        "0": 1452,
+        "5": 84
+      },
+      "gzip_bytes": 445,
+      "policy": "IEEE",
+      "records": 1536,
+      "sha256": "b78f88e0eda7f76076ec248b1cd13dc774de2f64df336ffa756b65f30713dbfb",
+      "src": "mx_e4m3"
+    },
+    {
+      "bytes": 768,
+      "coverage": {
+        "negative_zero": 1,
+        "positive_zero": 1
+      },
+      "dst": "fpnew_e4m3",
+      "file": "scalar-mx_e3m2-fpnew_e4m3-IEEE.gz",
+      "flag_masks": {
+        "0": 384
+      },
+      "gzip_bytes": 147,
+      "policy": "IEEE",
+      "records": 384,
+      "sha256": "4c0171c4878e62ac6c853ad33f3d4f80c2da6eb9f1400e62623800ccf5ae45b4",
+      "src": "mx_e3m2"
+    },
+    {
+      "bytes": 768,
+      "coverage": {
+        "negative_zero": 1,
+        "positive_zero": 1
+      },
+      "dst": "fpnew_e4m3",
+      "file": "scalar-mx_e2m3-fpnew_e4m3-IEEE.gz",
+      "flag_masks": {
+        "0": 384
+      },
+      "gzip_bytes": 135,
+      "policy": "IEEE",
+      "records": 384,
+      "sha256": "1e50459d92fba6766244fde19830146f45231868f58adbe14e80448f6fe470d4",
+      "src": "mx_e2m3"
+    },
+    {
+      "bytes": 192,
+      "coverage": {
+        "negative_zero": 1,
+        "positive_zero": 1
+      },
+      "dst": "fpnew_e4m3",
+      "file": "scalar-mx_e2m1-fpnew_e4m3-IEEE.gz",
+      "flag_masks": {
+        "0": 96
+      },
+      "gzip_bytes": 63,
+      "policy": "IEEE",
+      "records": 96,
+      "sha256": "4d2b71fa272ccbcdbc32e5d30caa1152821a4ca90759887681a44866ad3c3115",
+      "src": "mx_e2m1"
+    },
+    {
+      "bytes": 3072,
+      "coverage": {
+        "binade_tie": 6,
+        "positive_zero": 1,
+        "sticky_only": 16,
+        "tie_even_lower": 24,
+        "tie_odd_lower": 24
+      },
+      "dst": "fpnew_e4m3",
+      "file": "scalar-mx_int8-fpnew_e4m3-IEEE.gz",
+      "flag_masks": {
+        "0": 480,
+        "1": 1056
+      },
+      "gzip_bytes": 497,
+      "policy": "IEEE",
+      "records": 1536,
+      "sha256": "4b0eaa7aaccb3a760f0931eadc1d7443a5b2316ed0ea8276a8f1ec2798e0f40d",
+      "src": "mx_int8"
+    },
+    {
+      "bytes": 264840,
+      "coverage": {
+        "UF_at_min_normal_results": 8,
+        "inf": 2,
+        "negative_zero": 1,
+        "positive_zero": 1,
+        "qnan": 26,
+        "snan": 58,
+        "sticky_only": 15468,
+        "tie_even_lower": 8,
+        "tie_odd_lower": 4,
+        "zero_minsub_tie": 2
+      },
+      "dst": "fpnew_e4m3",
+      "file": "scalar-fp32-fpnew_e4m3-IEEE.gz",
+      "flag_masks": {
+        "0": 1104,
+        "1": 6366,
+        "16": 348,
+        "3": 62490,
+        "5": 62112
+      },
+      "gzip_bytes": 2520,
+      "policy": "IEEE",
+      "records": 132420,
+      "sha256": "f44cc23ef8957ae146bdb9e9dd8316ccdfdd821e63b9abc02311ca51315549b6",
+      "src": "fp32"
+    },
+    {
+      "bytes": 786432,
+      "coverage": {
+        "UF_at_min_normal_results": 512,
+        "binade_tie": 58,
+        "inf": 2,
+        "negative_zero": 1,
+        "overflow_tie": 2,
+        "positive_zero": 1,
+        "qnan": 1024,
+        "snan": 1022,
+        "sticky_only": 15624,
+        "subnormal_normal_tie": 2,
+        "tie_even_lower": 124,
+        "tie_odd_lower": 124,
+        "zero_minsub_tie": 2
+      },
+      "dst": "mx_e5m2",
+      "file": "scalar-fp16-mx_e5m2-SAT.gz",
+      "flag_masks": {
+        "0": 7644,
+        "1": 366688,
+        "16": 6132,
+        "3": 11730,
+        "5": 1022
+      },
+      "gzip_bytes": 4107,
+      "policy": "SAT",
+      "records": 393216,
+      "sha256": "8c44f39dfe91326a1a421f42aba1c8e860c9efbe32585933d7fe4e43ec258391",
+      "src": "fp16"
+    },
+    {
+      "bytes": 786432,
+      "coverage": {
+        "UF_at_min_normal_results": 128,
+        "binade_tie": 58,
+        "inf": 2,
+        "negative_zero": 1,
+        "overflow_tie": 2,
+        "positive_zero": 1,
+        "qnan": 128,
+        "snan": 126,
+        "sticky_only": 35976,
+        "subnormal_normal_tie": 2,
+        "tie_even_lower": 572,
+        "tie_odd_lower": 572,
+        "zero_minsub_tie": 2
+      },
+      "dst": "mx_e5m2",
+      "file": "scalar-bf16-mx_e5m2-SAT.gz",
+      "flag_masks": {
+        "0": 2268,
+        "1": 44640,
+        "16": 756,
+        "3": 173394,
+        "5": 172158
+      },
+      "gzip_bytes": 3935,
+      "policy": "SAT",
+      "records": 393216,
+      "sha256": "3e0c22651f75ee1a28d6b002e4ce94dfa7d1ec9a3b2b6b267d50f4677afe97d3",
+      "src": "bf16"
+    },
+    {
+      "bytes": 3072,
+      "coverage": {
+        "inf": 2,
+        "negative_zero": 1,
+        "positive_zero": 1,
+        "qnan": 4,
+        "snan": 2
+      },
+      "dst": "mx_e5m2",
+      "file": "scalar-fpnew_e5m2-mx_e5m2-SAT.gz",
+      "flag_masks": {
+        "0": 1524,
+        "16": 12
+      },
+      "gzip_bytes": 441,
+      "policy": "SAT",
+      "records": 1536,
+      "sha256": "2222ef410ac468c73851952c25449002ad4c169a76f124e8faf5cab070d00f5e",
+      "src": "fpnew_e5m2"
+    },
+    {
+      "bytes": 3072,
+      "coverage": {
+        "binade_tie": 28,
+        "inf": 2,
+        "negative_zero": 1,
+        "positive_zero": 1,
+        "qnan": 8,
+        "snan": 6,
+        "tie_even_lower": 56,
+        "tie_odd_lower": 56
+      },
+      "dst": "mx_e5m2",
+      "file": "scalar-fpnew_e4m3-mx_e5m2-SAT.gz",
+      "flag_masks": {
+        "0": 828,
+        "1": 672,
+        "16": 36
+      },
+      "gzip_bytes": 678,
+      "policy": "SAT",
+      "records": 1536,
+      "sha256": "f3dc471cc4a641bc942b8d0b95e9bce150329c136c55d2bc017bc4a2ed7fd90a",
+      "src": "fpnew_e4m3"
+    },
+    {
+      "bytes": 3072,
+      "coverage": {
+        "inf": 2,
+        "negative_zero": 1,
+        "positive_zero": 1,
+        "qnan": 4,
+        "snan": 2
+      },
+      "dst": "mx_e5m2",
+      "file": "scalar-mx_e5m2-mx_e5m2-SAT.gz",
+      "flag_masks": {
+        "0": 1524,
+        "16": 12
+      },
+      "gzip_bytes": 441,
+      "policy": "SAT",
+      "records": 1536,
+      "sha256": "2222ef410ac468c73851952c25449002ad4c169a76f124e8faf5cab070d00f5e",
+      "src": "mx_e5m2"
+    },
+    {
+      "bytes": 3072,
+      "coverage": {
+        "binade_tie": 28,
+        "negative_zero": 1,
+        "positive_zero": 1,
+        "qnan": 2,
+        "tie_even_lower": 60,
+        "tie_odd_lower": 58
+      },
+      "dst": "mx_e5m2",
+      "file": "scalar-mx_e4m3-mx_e5m2-SAT.gz",
+      "flag_masks": {
+        "0": 828,
+        "1": 708
+      },
+      "gzip_bytes": 692,
+      "policy": "SAT",
+      "records": 1536,
+      "sha256": "b27cab410ef3228bda87de121aa1bc35435af4f2299ff902a482834e3b55d8c7",
+      "src": "mx_e4m3"
+    },
+    {
+      "bytes": 768,
+      "coverage": {
+        "negative_zero": 1,
+        "positive_zero": 1
+      },
+      "dst": "mx_e5m2",
+      "file": "scalar-mx_e3m2-mx_e5m2-SAT.gz",
+      "flag_masks": {
+        "0": 384
+      },
+      "gzip_bytes": 130,
+      "policy": "SAT",
+      "records": 384,
+      "sha256": "594a242b87e02272d19b926126648b21cca19b45479ac7651e8bebef2002e198",
+      "src": "mx_e3m2"
+    },
+    {
+      "bytes": 768,
+      "coverage": {
+        "binade_tie": 6,
+        "negative_zero": 1,
+        "positive_zero": 1,
+        "tie_even_lower": 12,
+        "tie_odd_lower": 12
+      },
+      "dst": "mx_e5m2",
+      "file": "scalar-mx_e2m3-mx_e5m2-SAT.gz",
+      "flag_masks": {
+        "0": 240,
+        "1": 144
+      },
+      "gzip_bytes": 196,
+      "policy": "SAT",
+      "records": 384,
+      "sha256": "f2f2f40d81ae2304a2bd91de1ce6e183a540cae381e06c20b4c532ba56fc945b",
+      "src": "mx_e2m3"
+    },
+    {
+      "bytes": 192,
+      "coverage": {
+        "negative_zero": 1,
+        "positive_zero": 1
+      },
+      "dst": "mx_e5m2",
+      "file": "scalar-mx_e2m1-mx_e5m2-SAT.gz",
+      "flag_masks": {
+        "0": 96
+      },
+      "gzip_bytes": 61,
+      "policy": "SAT",
+      "records": 96,
+      "sha256": "128f07c056a84fd091717e497284f3ab5266658f323981342854b52a68c0b076",
+      "src": "mx_e2m1"
+    },
+    {
+      "bytes": 3072,
+      "coverage": {
+        "binade_tie": 8,
+        "positive_zero": 1,
+        "sticky_only": 32,
+        "tie_even_lower": 16,
+        "tie_odd_lower": 16
+      },
+      "dst": "mx_e5m2",
+      "file": "scalar-mx_int8-mx_e5m2-SAT.gz",
+      "flag_masks": {
+        "0": 288,
+        "1": 1248
+      },
+      "gzip_bytes": 346,
+      "policy": "SAT",
+      "records": 1536,
+      "sha256": "6e88b4b9d70c3cfacb6332f9b51bb98ac0d703e1b54a2db6e451d52a33cea559",
+      "src": "mx_int8"
+    },
+    {
+      "bytes": 264840,
+      "coverage": {
+        "UF_at_min_normal_results": 32,
+        "inf": 2,
+        "negative_zero": 1,
+        "overflow_tie": 2,
+        "positive_zero": 1,
+        "qnan": 26,
+        "snan": 58,
+        "sticky_only": 14948,
+        "subnormal_normal_tie": 2,
+        "tie_even_lower": 288,
+        "tie_odd_lower": 6,
+        "zero_minsub_tie": 2
+      },
+      "dst": "mx_e5m2",
+      "file": "scalar-fp32-mx_e5m2-SAT.gz",
+      "flag_masks": {
+        "0": 1656,
+        "1": 14170,
+        "16": 348,
+        "3": 58330,
+        "5": 57916
+      },
+      "gzip_bytes": 3108,
+      "policy": "SAT",
+      "records": 132420,
+      "sha256": "a1f67f17ecfed7a4f4afb549d686a2154fe9f0f2d0dc722052b7e9a3411fc752",
+      "src": "fp32"
+    },
+    {
+      "bytes": 786432,
+      "coverage": {
+        "UF_at_min_normal_results": 512,
+        "binade_tie": 58,
+        "inf": 2,
+        "negative_zero": 1,
+        "overflow_tie": 2,
+        "positive_zero": 1,
+        "qnan": 1024,
+        "snan": 1022,
+        "sticky_only": 15624,
+        "subnormal_normal_tie": 2,
+        "tie_even_lower": 124,
+        "tie_odd_lower": 124,
+        "zero_minsub_tie": 2
+      },
+      "dst": "mx_e5m2",
+      "file": "scalar-fp16-mx_e5m2-OVF.gz",
+      "flag_masks": {
+        "0": 7644,
+        "1": 366688,
+        "16": 6132,
+        "3": 11730,
+        "5": 1022
+      },
+      "gzip_bytes": 4107,
+      "policy": "OVF",
+      "records": 393216,
+      "sha256": "be1b7991d07abed6df49dff9c99f1a678649b564d9298b4484c3e10b54bf4ce9",
+      "src": "fp16"
+    },
+    {
+      "bytes": 786432,
+      "coverage": {
+        "UF_at_min_normal_results": 128,
+        "binade_tie": 58,
+        "inf": 2,
+        "negative_zero": 1,
+        "overflow_tie": 2,
+        "positive_zero": 1,
+        "qnan": 128,
+        "snan": 126,
+        "sticky_only": 35976,
+        "subnormal_normal_tie": 2,
+        "tie_even_lower": 572,
+        "tie_odd_lower": 572,
+        "zero_minsub_tie": 2
+      },
+      "dst": "mx_e5m2",
+      "file": "scalar-bf16-mx_e5m2-OVF.gz",
+      "flag_masks": {
+        "0": 2268,
+        "1": 44640,
+        "16": 756,
+        "3": 173394,
+        "5": 172158
+      },
+      "gzip_bytes": 3940,
+      "policy": "OVF",
+      "records": 393216,
+      "sha256": "d2654654dfa0ec7b21178b41f1bbf38910780822076bb513d05156754ea11d1e",
+      "src": "bf16"
+    },
+    {
+      "bytes": 3072,
+      "coverage": {
+        "inf": 2,
+        "negative_zero": 1,
+        "positive_zero": 1,
+        "qnan": 4,
+        "snan": 2
+      },
+      "dst": "mx_e5m2",
+      "file": "scalar-fpnew_e5m2-mx_e5m2-OVF.gz",
+      "flag_masks": {
+        "0": 1524,
+        "16": 12
+      },
+      "gzip_bytes": 440,
+      "policy": "OVF",
+      "records": 1536,
+      "sha256": "7451fb537c3073bda328472d25cfa93c228aed6cf17b9fdc145004342b4e7549",
+      "src": "fpnew_e5m2"
+    },
+    {
+      "bytes": 3072,
+      "coverage": {
+        "binade_tie": 28,
+        "inf": 2,
+        "negative_zero": 1,
+        "positive_zero": 1,
+        "qnan": 8,
+        "snan": 6,
+        "tie_even_lower": 56,
+        "tie_odd_lower": 56
+      },
+      "dst": "mx_e5m2",
+      "file": "scalar-fpnew_e4m3-mx_e5m2-OVF.gz",
+      "flag_masks": {
+        "0": 828,
+        "1": 672,
+        "16": 36
+      },
+      "gzip_bytes": 678,
+      "policy": "OVF",
+      "records": 1536,
+      "sha256": "6354ef73c021ca42354311323654196a65a8f58f35444a10f370de643f989976",
+      "src": "fpnew_e4m3"
+    },
+    {
+      "bytes": 3072,
+      "coverage": {
+        "inf": 2,
+        "negative_zero": 1,
+        "positive_zero": 1,
+        "qnan": 4,
+        "snan": 2
+      },
+      "dst": "mx_e5m2",
+      "file": "scalar-mx_e5m2-mx_e5m2-OVF.gz",
+      "flag_masks": {
+        "0": 1524,
+        "16": 12
+      },
+      "gzip_bytes": 440,
+      "policy": "OVF",
+      "records": 1536,
+      "sha256": "7451fb537c3073bda328472d25cfa93c228aed6cf17b9fdc145004342b4e7549",
+      "src": "mx_e5m2"
+    },
+    {
+      "bytes": 3072,
+      "coverage": {
+        "binade_tie": 28,
+        "negative_zero": 1,
+        "positive_zero": 1,
+        "qnan": 2,
+        "tie_even_lower": 60,
+        "tie_odd_lower": 58
+      },
+      "dst": "mx_e5m2",
+      "file": "scalar-mx_e4m3-mx_e5m2-OVF.gz",
+      "flag_masks": {
+        "0": 828,
+        "1": 708
+      },
+      "gzip_bytes": 692,
+      "policy": "OVF",
+      "records": 1536,
+      "sha256": "b27cab410ef3228bda87de121aa1bc35435af4f2299ff902a482834e3b55d8c7",
+      "src": "mx_e4m3"
+    },
+    {
+      "bytes": 768,
+      "coverage": {
+        "negative_zero": 1,
+        "positive_zero": 1
+      },
+      "dst": "mx_e5m2",
+      "file": "scalar-mx_e3m2-mx_e5m2-OVF.gz",
+      "flag_masks": {
+        "0": 384
+      },
+      "gzip_bytes": 130,
+      "policy": "OVF",
+      "records": 384,
+      "sha256": "594a242b87e02272d19b926126648b21cca19b45479ac7651e8bebef2002e198",
+      "src": "mx_e3m2"
+    },
+    {
+      "bytes": 768,
+      "coverage": {
+        "binade_tie": 6,
+        "negative_zero": 1,
+        "positive_zero": 1,
+        "tie_even_lower": 12,
+        "tie_odd_lower": 12
+      },
+      "dst": "mx_e5m2",
+      "file": "scalar-mx_e2m3-mx_e5m2-OVF.gz",
+      "flag_masks": {
+        "0": 240,
+        "1": 144
+      },
+      "gzip_bytes": 196,
+      "policy": "OVF",
+      "records": 384,
+      "sha256": "f2f2f40d81ae2304a2bd91de1ce6e183a540cae381e06c20b4c532ba56fc945b",
+      "src": "mx_e2m3"
+    },
+    {
+      "bytes": 192,
+      "coverage": {
+        "negative_zero": 1,
+        "positive_zero": 1
+      },
+      "dst": "mx_e5m2",
+      "file": "scalar-mx_e2m1-mx_e5m2-OVF.gz",
+      "flag_masks": {
+        "0": 96
+      },
+      "gzip_bytes": 61,
+      "policy": "OVF",
+      "records": 96,
+      "sha256": "128f07c056a84fd091717e497284f3ab5266658f323981342854b52a68c0b076",
+      "src": "mx_e2m1"
+    },
+    {
+      "bytes": 3072,
+      "coverage": {
+        "binade_tie": 8,
+        "positive_zero": 1,
+        "sticky_only": 32,
+        "tie_even_lower": 16,
+        "tie_odd_lower": 16
+      },
+      "dst": "mx_e5m2",
+      "file": "scalar-mx_int8-mx_e5m2-OVF.gz",
+      "flag_masks": {
+        "0": 288,
+        "1": 1248
+      },
+      "gzip_bytes": 346,
+      "policy": "OVF",
+      "records": 1536,
+      "sha256": "6e88b4b9d70c3cfacb6332f9b51bb98ac0d703e1b54a2db6e451d52a33cea559",
+      "src": "mx_int8"
+    },
+    {
+      "bytes": 264840,
+      "coverage": {
+        "UF_at_min_normal_results": 32,
+        "inf": 2,
+        "negative_zero": 1,
+        "overflow_tie": 2,
+        "positive_zero": 1,
+        "qnan": 26,
+        "snan": 58,
+        "sticky_only": 14948,
+        "subnormal_normal_tie": 2,
+        "tie_even_lower": 288,
+        "tie_odd_lower": 6,
+        "zero_minsub_tie": 2
+      },
+      "dst": "mx_e5m2",
+      "file": "scalar-fp32-mx_e5m2-OVF.gz",
+      "flag_masks": {
+        "0": 1656,
+        "1": 14170,
+        "16": 348,
+        "3": 58330,
+        "5": 57916
+      },
+      "gzip_bytes": 3113,
+      "policy": "OVF",
+      "records": 132420,
+      "sha256": "bae32497e34854e59b9ac0a1e918553b77a24bea3d2f36b0a5a6a2dd6a8f6318",
+      "src": "fp32"
+    },
+    {
+      "bytes": 786432,
+      "coverage": {
+        "UF_at_min_normal_results": 512,
+        "binade_tie": 28,
+        "inf": 2,
+        "negative_zero": 1,
+        "overflow_tie": 2,
+        "positive_zero": 1,
+        "qnan": 1024,
+        "snan": 1022,
+        "sticky_only": 20624,
+        "subnormal_normal_tie": 2,
+        "tie_even_lower": 184,
+        "tie_odd_lower": 184,
+        "zero_minsub_tie": 2
+      },
+      "dst": "mx_e4m3",
+      "file": "scalar-fp16-mx_e4m3-SAT.gz",
+      "flag_masks": {
+        "0": 7680,
+        "1": 181104,
+        "16": 6132,
+        "3": 109986,
+        "5": 88314
+      },
+      "gzip_bytes": 4117,
+      "policy": "SAT",
+      "records": 393216,
+      "sha256": "b0369b731788f51c5401c918f30c2dcb5d2cf36d355e69ac9cdbd1bd0b9daa8d",
+      "src": "fp16"
+    },
+    {
+      "bytes": 786432,
+      "coverage": {
+        "UF_at_min_normal_results": 64,
+        "binade_tie": 28,
+        "inf": 2,
+        "negative_zero": 1,
+        "overflow_tie": 2,
+        "positive_zero": 1,
+        "qnan": 128,
+        "snan": 126,
+        "sticky_only": 36304,
+        "subnormal_normal_tie": 2,
+        "tie_even_lower": 1080,
+        "tie_odd_lower": 1080,
+        "zero_minsub_tie": 2
+      },
+      "dst": "mx_e4m3",
+      "file": "scalar-bf16-mx_e4m3-SAT.gz",
+      "flag_masks": {
+        "0": 2304,
+        "1": 21392,
+        "16": 756,
+        "3": 185698,
+        "5": 183066
+      },
+      "gzip_bytes": 4080,
+      "policy": "SAT",
+      "records": 393216,
+      "sha256": "58e7a72c326b63aa1aea0264c168347bef6534259cff5c2f25a3f11279a54b98",
+      "src": "bf16"
+    },
+    {
+      "bytes": 3072,
+      "coverage": {
+        "inf": 2,
+        "negative_zero": 1,
+        "positive_zero": 1,
+        "qnan": 4,
+        "snan": 2,
+        "sticky_only": 30,
+        "tie_even_lower": 4,
+        "tie_odd_lower": 4,
+        "zero_minsub_tie": 2
+      },
+      "dst": "mx_e4m3",
+      "file": "scalar-fpnew_e5m2-mx_e4m3-SAT.gz",
+      "flag_masks": {
+        "0": 852,
+        "16": 12,
+        "3": 336,
+        "5": 336
+      },
+      "gzip_bytes": 375,
+      "policy": "SAT",
+      "records": 1536,
+      "sha256": "c318e577bb7aeea0a25081012e95b92c795a75b850ba1ebfc57cac4f38528683",
+      "src": "fpnew_e5m2"
+    },
+    {
+      "bytes": 3072,
+      "coverage": {
+        "inf": 2,
+        "negative_zero": 1,
+        "positive_zero": 1,
+        "qnan": 8,
+        "snan": 6
+      },
+      "dst": "mx_e4m3",
+      "file": "scalar-fpnew_e4m3-mx_e4m3-SAT.gz",
+      "flag_masks": {
+        "0": 1500,
+        "16": 36
+      },
+      "gzip_bytes": 432,
+      "policy": "SAT",
+      "records": 1536,
+      "sha256": "e443148431b4589e786378dbb92c0d1294006c33532d743d0c4257f3e7f6e874",
+      "src": "fpnew_e4m3"
+    },
+    {
+      "bytes": 3072,
+      "coverage": {
+        "inf": 2,
+        "negative_zero": 1,
+        "positive_zero": 1,
+        "qnan": 4,
+        "snan": 2,
+        "sticky_only": 30,
+        "tie_even_lower": 4,
+        "tie_odd_lower": 4,
+        "zero_minsub_tie": 2
+      },
+      "dst": "mx_e4m3",
+      "file": "scalar-mx_e5m2-mx_e4m3-SAT.gz",
+      "flag_masks": {
+        "0": 852,
+        "16": 12,
+        "3": 336,
+        "5": 336
+      },
+      "gzip_bytes": 375,
+      "policy": "SAT",
+      "records": 1536,
+      "sha256": "c318e577bb7aeea0a25081012e95b92c795a75b850ba1ebfc57cac4f38528683",
+      "src": "mx_e5m2"
+    },
+    {
+      "bytes": 3072,
+      "coverage": {
+        "negative_zero": 1,
+        "positive_zero": 1,
+        "qnan": 2
+      },
+      "dst": "mx_e4m3",
+      "file": "scalar-mx_e4m3-mx_e4m3-SAT.gz",
+      "flag_masks": {
+        "0": 1536
+      },
+      "gzip_bytes": 441,
+      "policy": "SAT",
+      "records": 1536,
+      "sha256": "efd1e112b1fc2b926cce3330f5d365ca81a01ff0a754142e6f6993d0a8e09d47",
+      "src": "mx_e4m3"
+    },
+    {
+      "bytes": 768,
+      "coverage": {
+        "negative_zero": 1,
+        "positive_zero": 1
+      },
+      "dst": "mx_e4m3",
+      "file": "scalar-mx_e3m2-mx_e4m3-SAT.gz",
+      "flag_masks": {
+        "0": 384
+      },
+      "gzip_bytes": 147,
+      "policy": "SAT",
+      "records": 384,
+      "sha256": "4c0171c4878e62ac6c853ad33f3d4f80c2da6eb9f1400e62623800ccf5ae45b4",
+      "src": "mx_e3m2"
+    },
+    {
+      "bytes": 768,
+      "coverage": {
+        "negative_zero": 1,
+        "positive_zero": 1
+      },
+      "dst": "mx_e4m3",
+      "file": "scalar-mx_e2m3-mx_e4m3-SAT.gz",
+      "flag_masks": {
+        "0": 384
+      },
+      "gzip_bytes": 135,
+      "policy": "SAT",
+      "records": 384,
+      "sha256": "1e50459d92fba6766244fde19830146f45231868f58adbe14e80448f6fe470d4",
+      "src": "mx_e2m3"
+    },
+    {
+      "bytes": 192,
+      "coverage": {
+        "negative_zero": 1,
+        "positive_zero": 1
+      },
+      "dst": "mx_e4m3",
+      "file": "scalar-mx_e2m1-mx_e4m3-SAT.gz",
+      "flag_masks": {
+        "0": 96
+      },
+      "gzip_bytes": 63,
+      "policy": "SAT",
+      "records": 96,
+      "sha256": "4d2b71fa272ccbcdbc32e5d30caa1152821a4ca90759887681a44866ad3c3115",
+      "src": "mx_e2m1"
+    },
+    {
+      "bytes": 3072,
+      "coverage": {
+        "binade_tie": 6,
+        "positive_zero": 1,
+        "sticky_only": 16,
+        "tie_even_lower": 24,
+        "tie_odd_lower": 24
+      },
+      "dst": "mx_e4m3",
+      "file": "scalar-mx_int8-mx_e4m3-SAT.gz",
+      "flag_masks": {
+        "0": 480,
+        "1": 1056
+      },
+      "gzip_bytes": 497,
+      "policy": "SAT",
+      "records": 1536,
+      "sha256": "4b0eaa7aaccb3a760f0931eadc1d7443a5b2316ed0ea8276a8f1ec2798e0f40d",
+      "src": "mx_int8"
+    },
+    {
+      "bytes": 264840,
+      "coverage": {
+        "UF_at_min_normal_results": 8,
+        "inf": 2,
+        "negative_zero": 1,
+        "overflow_tie": 2,
+        "positive_zero": 1,
+        "qnan": 26,
+        "snan": 58,
+        "sticky_only": 15468,
+        "tie_even_lower": 8,
+        "tie_odd_lower": 4,
+        "zero_minsub_tie": 2
+      },
+      "dst": "mx_e4m3",
+      "file": "scalar-fp32-mx_e4m3-SAT.gz",
+      "flag_masks": {
+        "0": 1164,
+        "1": 6824,
+        "16": 348,
+        "3": 62490,
+        "5": 61594
+      },
+      "gzip_bytes": 2554,
+      "policy": "SAT",
+      "records": 132420,
+      "sha256": "e27f28d8d15f2a953e7c7e5394603b364be4eb59abafdce2926c6fd128ba2686",
+      "src": "fp32"
+    },
+    {
+      "bytes": 786432,
+      "coverage": {
+        "UF_at_min_normal_results": 512,
+        "binade_tie": 28,
+        "inf": 2,
+        "negative_zero": 1,
+        "overflow_tie": 2,
+        "positive_zero": 1,
+        "qnan": 1024,
+        "snan": 1022,
+        "sticky_only": 20624,
+        "subnormal_normal_tie": 2,
+        "tie_even_lower": 184,
+        "tie_odd_lower": 184,
+        "zero_minsub_tie": 2
+      },
+      "dst": "mx_e4m3",
+      "file": "scalar-fp16-mx_e4m3-OVF.gz",
+      "flag_masks": {
+        "0": 7680,
+        "1": 181104,
+        "16": 6132,
+        "3": 109986,
+        "5": 88314
+      },
+      "gzip_bytes": 4114,
+      "policy": "OVF",
+      "records": 393216,
+      "sha256": "c2166f274a013d8844ceb5e486f0b24eec399a1a5ad693e53f3934eb27da1a2d",
+      "src": "fp16"
+    },
+    {
+      "bytes": 786432,
+      "coverage": {
+        "UF_at_min_normal_results": 64,
+        "binade_tie": 28,
+        "inf": 2,
+        "negative_zero": 1,
+        "overflow_tie": 2,
+        "positive_zero": 1,
+        "qnan": 128,
+        "snan": 126,
+        "sticky_only": 36304,
+        "subnormal_normal_tie": 2,
+        "tie_even_lower": 1080,
+        "tie_odd_lower": 1080,
+        "zero_minsub_tie": 2
+      },
+      "dst": "mx_e4m3",
+      "file": "scalar-bf16-mx_e4m3-OVF.gz",
+      "flag_masks": {
+        "0": 2304,
+        "1": 21392,
+        "16": 756,
+        "3": 185698,
+        "5": 183066
+      },
+      "gzip_bytes": 4078,
+      "policy": "OVF",
+      "records": 393216,
+      "sha256": "0e32f0cac2ce602c960efe1fb30055c028c0123a6a29070eea97a190ce0c9d98",
+      "src": "bf16"
+    },
+    {
+      "bytes": 3072,
+      "coverage": {
+        "inf": 2,
+        "negative_zero": 1,
+        "positive_zero": 1,
+        "qnan": 4,
+        "snan": 2,
+        "sticky_only": 30,
+        "tie_even_lower": 4,
+        "tie_odd_lower": 4,
+        "zero_minsub_tie": 2
+      },
+      "dst": "mx_e4m3",
+      "file": "scalar-fpnew_e5m2-mx_e4m3-OVF.gz",
+      "flag_masks": {
+        "0": 852,
+        "16": 12,
+        "3": 336,
+        "5": 336
+      },
+      "gzip_bytes": 372,
+      "policy": "OVF",
+      "records": 1536,
+      "sha256": "9e2977a81cf17516b4158bdb28c6db958225a408aecc525bc13e43390c37d8fb",
+      "src": "fpnew_e5m2"
+    },
+    {
+      "bytes": 3072,
+      "coverage": {
+        "inf": 2,
+        "negative_zero": 1,
+        "positive_zero": 1,
+        "qnan": 8,
+        "snan": 6
+      },
+      "dst": "mx_e4m3",
+      "file": "scalar-fpnew_e4m3-mx_e4m3-OVF.gz",
+      "flag_masks": {
+        "0": 1500,
+        "16": 36
+      },
+      "gzip_bytes": 430,
+      "policy": "OVF",
+      "records": 1536,
+      "sha256": "e519ead4c5634f8f6e123c9cb937ca624b6a65d68b72bfaac701ead8c1e21909",
+      "src": "fpnew_e4m3"
+    },
+    {
+      "bytes": 3072,
+      "coverage": {
+        "inf": 2,
+        "negative_zero": 1,
+        "positive_zero": 1,
+        "qnan": 4,
+        "snan": 2,
+        "sticky_only": 30,
+        "tie_even_lower": 4,
+        "tie_odd_lower": 4,
+        "zero_minsub_tie": 2
+      },
+      "dst": "mx_e4m3",
+      "file": "scalar-mx_e5m2-mx_e4m3-OVF.gz",
+      "flag_masks": {
+        "0": 852,
+        "16": 12,
+        "3": 336,
+        "5": 336
+      },
+      "gzip_bytes": 372,
+      "policy": "OVF",
+      "records": 1536,
+      "sha256": "9e2977a81cf17516b4158bdb28c6db958225a408aecc525bc13e43390c37d8fb",
+      "src": "mx_e5m2"
+    },
+    {
+      "bytes": 3072,
+      "coverage": {
+        "negative_zero": 1,
+        "positive_zero": 1,
+        "qnan": 2
+      },
+      "dst": "mx_e4m3",
+      "file": "scalar-mx_e4m3-mx_e4m3-OVF.gz",
+      "flag_masks": {
+        "0": 1536
+      },
+      "gzip_bytes": 441,
+      "policy": "OVF",
+      "records": 1536,
+      "sha256": "efd1e112b1fc2b926cce3330f5d365ca81a01ff0a754142e6f6993d0a8e09d47",
+      "src": "mx_e4m3"
+    },
+    {
+      "bytes": 768,
+      "coverage": {
+        "negative_zero": 1,
+        "positive_zero": 1
+      },
+      "dst": "mx_e4m3",
+      "file": "scalar-mx_e3m2-mx_e4m3-OVF.gz",
+      "flag_masks": {
+        "0": 384
+      },
+      "gzip_bytes": 147,
+      "policy": "OVF",
+      "records": 384,
+      "sha256": "4c0171c4878e62ac6c853ad33f3d4f80c2da6eb9f1400e62623800ccf5ae45b4",
+      "src": "mx_e3m2"
+    },
+    {
+      "bytes": 768,
+      "coverage": {
+        "negative_zero": 1,
+        "positive_zero": 1
+      },
+      "dst": "mx_e4m3",
+      "file": "scalar-mx_e2m3-mx_e4m3-OVF.gz",
+      "flag_masks": {
+        "0": 384
+      },
+      "gzip_bytes": 135,
+      "policy": "OVF",
+      "records": 384,
+      "sha256": "1e50459d92fba6766244fde19830146f45231868f58adbe14e80448f6fe470d4",
+      "src": "mx_e2m3"
+    },
+    {
+      "bytes": 192,
+      "coverage": {
+        "negative_zero": 1,
+        "positive_zero": 1
+      },
+      "dst": "mx_e4m3",
+      "file": "scalar-mx_e2m1-mx_e4m3-OVF.gz",
+      "flag_masks": {
+        "0": 96
+      },
+      "gzip_bytes": 63,
+      "policy": "OVF",
+      "records": 96,
+      "sha256": "4d2b71fa272ccbcdbc32e5d30caa1152821a4ca90759887681a44866ad3c3115",
+      "src": "mx_e2m1"
+    },
+    {
+      "bytes": 3072,
+      "coverage": {
+        "binade_tie": 6,
+        "positive_zero": 1,
+        "sticky_only": 16,
+        "tie_even_lower": 24,
+        "tie_odd_lower": 24
+      },
+      "dst": "mx_e4m3",
+      "file": "scalar-mx_int8-mx_e4m3-OVF.gz",
+      "flag_masks": {
+        "0": 480,
+        "1": 1056
+      },
+      "gzip_bytes": 497,
+      "policy": "OVF",
+      "records": 1536,
+      "sha256": "4b0eaa7aaccb3a760f0931eadc1d7443a5b2316ed0ea8276a8f1ec2798e0f40d",
+      "src": "mx_int8"
+    },
+    {
+      "bytes": 264840,
+      "coverage": {
+        "UF_at_min_normal_results": 8,
+        "inf": 2,
+        "negative_zero": 1,
+        "overflow_tie": 2,
+        "positive_zero": 1,
+        "qnan": 26,
+        "snan": 58,
+        "sticky_only": 15468,
+        "tie_even_lower": 8,
+        "tie_odd_lower": 4,
+        "zero_minsub_tie": 2
+      },
+      "dst": "mx_e4m3",
+      "file": "scalar-fp32-mx_e4m3-OVF.gz",
+      "flag_masks": {
+        "0": 1164,
+        "1": 6824,
+        "16": 348,
+        "3": 62490,
+        "5": 61594
+      },
+      "gzip_bytes": 2551,
+      "policy": "OVF",
+      "records": 132420,
+      "sha256": "9710e5e5dcaf4019c458a316ecc222e4da30c7b1b2eb91f0cb978cd4d2569a19",
+      "src": "fp32"
+    },
+    {
+      "bytes": 786432,
+      "coverage": {
+        "UF_at_min_normal_results": 1024,
+        "binade_tie": 12,
+        "inf": 2,
+        "negative_zero": 1,
+        "overflow_tie": 2,
+        "positive_zero": 1,
+        "qnan": 1024,
+        "snan": 1022,
+        "sticky_only": 28520,
+        "subnormal_normal_tie": 2,
+        "tie_even_lower": 76,
+        "tie_odd_lower": 76,
+        "zero_minsub_tie": 2
+      },
+      "dst": "mx_e3m2",
+      "file": "scalar-fp16-mx_e3m2-SAT.gz",
+      "flag_masks": {
+        "0": 396,
+        "1": 85680,
+        "16": 12276,
+        "3": 158674,
+        "5": 136190
+      },
+      "gzip_bytes": 2162,
+      "policy": "SAT",
+      "records": 393216,
+      "sha256": "5a653a8d3799ee2bf9fc773ddbccd703038f6ae4bb7f72c5a20527c870f3b106",
+      "src": "fp16"
+    },
+    {
+      "bytes": 786432,
+      "coverage": {
+        "UF_at_min_normal_results": 128,
+        "binade_tie": 12,
+        "inf": 2,
+        "negative_zero": 1,
+        "overflow_tie": 2,
+        "positive_zero": 1,
+        "qnan": 128,
+        "snan": 126,
+        "sticky_only": 38376,
+        "subnormal_normal_tie": 2,
+        "tie_even_lower": 524,
+        "tie_odd_lower": 524,
+        "zero_minsub_tie": 2
+      },
+      "dst": "mx_e3m2",
+      "file": "scalar-bf16-mx_e3m2-SAT.gz",
+      "flag_masks": {
+        "0": 396,
+        "1": 10416,
+        "16": 1524,
+        "3": 191826,
+        "5": 189054
+      },
+      "gzip_bytes": 2047,
+      "policy": "SAT",
+      "records": 393216,
+      "sha256": "a8ac0f58c2f90ca83354babf18f15bd714660f025c8154e6e3eb9cc7754154c7",
+      "src": "bf16"
+    },
+    {
+      "bytes": 3072,
+      "coverage": {
+        "UF_at_min_normal_results": 6,
+        "inf": 2,
+        "negative_zero": 1,
+        "positive_zero": 1,
+        "qnan": 4,
+        "snan": 2,
+        "sticky_only": 70,
+        "subnormal_normal_tie": 2,
+        "tie_even_lower": 4,
+        "tie_odd_lower": 4,
+        "zero_minsub_tie": 2
+      },
+      "dst": "mx_e3m2",
+      "file": "scalar-fpnew_e5m2-mx_e3m2-SAT.gz",
+      "flag_masks": {
+        "0": 396,
+        "16": 36,
+        "3": 576,
+        "5": 528
+      },
+      "gzip_bytes": 219,
+      "policy": "SAT",
+      "records": 1536,
+      "sha256": "6b6f2b728ba14866e42056ebd1032b19263b47bdbdd2a553a33565d582519a0b",
+      "src": "fpnew_e5m2"
+    },
+    {
+      "bytes": 3072,
+      "coverage": {
+        "UF_at_min_normal_results": 8,
+        "binade_tie": 12,
+        "inf": 2,
+        "negative_zero": 1,
+        "overflow_tie": 2,
+        "positive_zero": 1,
+        "qnan": 8,
+        "snan": 6,
+        "sticky_only": 16,
+        "subnormal_normal_tie": 2,
+        "tie_even_lower": 44,
+        "tie_odd_lower": 44,
+        "zero_minsub_tie": 2
+      },
+      "dst": "mx_e3m2",
+      "file": "scalar-fpnew_e4m3-mx_e3m2-SAT.gz",
+      "flag_masks": {
+        "0": 396,
+        "1": 336,
+        "16": 84,
+        "3": 426,
+        "5": 294
+      },
+      "gzip_bytes": 433,
+      "policy": "SAT",
+      "records": 1536,
+      "sha256": "83c4cc21afe41dac5752d041ae5d70eabea9ba8943c6c7d06e1b7d657e856e5f",
+      "src": "fpnew_e4m3"
+    },
+    {
+      "bytes": 3072,
+      "coverage": {
+        "UF_at_min_normal_results": 6,
+        "inf": 2,
+        "negative_zero": 1,
+        "positive_zero": 1,
+        "qnan": 4,
+        "snan": 2,
+        "sticky_only": 70,
+        "subnormal_normal_tie": 2,
+        "tie_even_lower": 4,
+        "tie_odd_lower": 4,
+        "zero_minsub_tie": 2
+      },
+      "dst": "mx_e3m2",
+      "file": "scalar-mx_e5m2-mx_e3m2-SAT.gz",
+      "flag_masks": {
+        "0": 396,
+        "16": 36,
+        "3": 576,
+        "5": 528
+      },
+      "gzip_bytes": 219,
+      "policy": "SAT",
+      "records": 1536,
+      "sha256": "6b6f2b728ba14866e42056ebd1032b19263b47bdbdd2a553a33565d582519a0b",
+      "src": "mx_e5m2"
+    },
+    {
+      "bytes": 3072,
+      "coverage": {
+        "UF_at_min_normal_results": 8,
+        "binade_tie": 12,
+        "negative_zero": 1,
+        "overflow_tie": 2,
+        "positive_zero": 1,
+        "qnan": 2,
+        "sticky_only": 16,
+        "subnormal_normal_tie": 2,
+        "tie_even_lower": 48,
+        "tie_odd_lower": 46,
+        "zero_minsub_tie": 2
+      },
+      "dst": "mx_e3m2",
+      "file": "scalar-mx_e4m3-mx_e3m2-SAT.gz",
+      "flag_masks": {
+        "0": 384,
+        "1": 336,
+        "16": 12,
+        "3": 426,
+        "5": 378
+      },
+      "gzip_bytes": 426,
+      "policy": "SAT",
+      "records": 1536,
+      "sha256": "ae6a0e20e4db263756d8865ff625bb74d9086bef603a4973e0950e203e93daba",
+      "src": "mx_e4m3"
+    },
+    {
+      "bytes": 768,
+      "coverage": {
+        "negative_zero": 1,
+        "positive_zero": 1
+      },
+      "dst": "mx_e3m2",
+      "file": "scalar-mx_e3m2-mx_e3m2-SAT.gz",
+      "flag_masks": {
+        "0": 384
+      },
+      "gzip_bytes": 123,
+      "policy": "SAT",
+      "records": 384,
+      "sha256": "ed0c4402a7f4ba0ad85e7679d7e08d275aee262cf153b3c975587e7cbd17094b",
+      "src": "mx_e3m2"
+    },
+    {
+      "bytes": 768,
+      "coverage": {
+        "binade_tie": 6,
+        "negative_zero": 1,
+        "positive_zero": 1,
+        "tie_even_lower": 12,
+        "tie_odd_lower": 12
+      },
+      "dst": "mx_e3m2",
+      "file": "scalar-mx_e2m3-mx_e3m2-SAT.gz",
+      "flag_masks": {
+        "0": 240,
+        "1": 144
+      },
+      "gzip_bytes": 193,
+      "policy": "SAT",
+      "records": 384,
+      "sha256": "bbb267a850e1dccd6d99c868df531053978723549872705f73f2044cff9573f0",
+      "src": "mx_e2m3"
+    },
+    {
+      "bytes": 192,
+      "coverage": {
+        "negative_zero": 1,
+        "positive_zero": 1
+      },
+      "dst": "mx_e3m2",
+      "file": "scalar-mx_e2m1-mx_e3m2-SAT.gz",
+      "flag_masks": {
+        "0": 96
+      },
+      "gzip_bytes": 61,
+      "policy": "SAT",
+      "records": 96,
+      "sha256": "95b269581e83515e95d5bc13d34ddb274aac0315038d341ac3f66911d462fd6d",
+      "src": "mx_e2m1"
+    },
+    {
+      "bytes": 3072,
+      "coverage": {
+        "UF_at_min_normal_results": 8,
+        "binade_tie": 6,
+        "positive_zero": 1,
+        "sticky_only": 32,
+        "subnormal_normal_tie": 2,
+        "tie_even_lower": 16,
+        "tie_odd_lower": 16,
+        "zero_minsub_tie": 2
+      },
+      "dst": "mx_e3m2",
+      "file": "scalar-mx_int8-mx_e3m2-SAT.gz",
+      "flag_masks": {
+        "0": 192,
+        "1": 1206,
+        "3": 138
+      },
+      "gzip_bytes": 325,
+      "policy": "SAT",
+      "records": 1536,
+      "sha256": "3bf546892854963f83a7c68bdbbf2f7a5cad6f7d512f83aa72375c4e65d6d91c",
+      "src": "mx_int8"
+    },
+    {
+      "bytes": 264840,
+      "coverage": {
+        "UF_at_min_normal_results": 32,
+        "inf": 2,
+        "negative_zero": 1,
+        "positive_zero": 1,
+        "qnan": 26,
+        "snan": 58,
+        "sticky_only": 15542,
+        "subnormal_normal_tie": 2,
+        "tie_even_lower": 264,
+        "tie_odd_lower": 6,
+        "zero_minsub_tie": 2
+      },
+      "dst": "mx_e3m2",
+      "file": "scalar-fp32-mx_e3m2-SAT.gz",
+      "flag_masks": {
+        "0": 396,
+        "1": 3282,
+        "16": 504,
+        "3": 64594,
+        "5": 63644
+      },
+      "gzip_bytes": 1169,
+      "policy": "SAT",
+      "records": 132420,
+      "sha256": "ad174b7958ac47345a43ac8aae3eaff41f4c795a661b998cdfd6423b79b68a96",
+      "src": "fp32"
+    },
+    {
+      "bytes": 786432,
+      "coverage": {
+        "UF_at_min_normal_results": 512,
+        "binade_tie": 4,
+        "inf": 2,
+        "negative_zero": 1,
+        "overflow_tie": 2,
+        "positive_zero": 1,
+        "qnan": 1024,
+        "snan": 1022,
+        "sticky_only": 29936,
+        "subnormal_normal_tie": 2,
+        "tie_even_lower": 136,
+        "tie_odd_lower": 136,
+        "zero_minsub_tie": 2
+      },
+      "dst": "mx_e2m3",
+      "file": "scalar-fp16-mx_e2m3-SAT.gz",
+      "flag_masks": {
+        "0": 396,
+        "1": 36576,
+        "16": 12276,
+        "3": 183714,
+        "5": 160254
+      },
+      "gzip_bytes": 2091,
+      "policy": "SAT",
+      "records": 393216,
+      "sha256": "2d91ac4fc3de6135f85fff4eb3c57d3acb0bbf164ab9ab85636a1ffa494106f7",
+      "src": "fp16"
+    },
+    {
+      "bytes": 786432,
+      "coverage": {
+        "UF_at_min_normal_results": 64,
+        "binade_tie": 4,
+        "inf": 2,
+        "negative_zero": 1,
+        "overflow_tie": 2,
+        "positive_zero": 1,
+        "qnan": 128,
+        "snan": 126,
+        "sticky_only": 37552,
+        "subnormal_normal_tie": 2,
+        "tie_even_lower": 1032,
+        "tie_odd_lower": 1032,
+        "zero_minsub_tie": 2
+      },
+      "dst": "mx_e2m3",
+      "file": "scalar-bf16-mx_e2m3-SAT.gz",
+      "flag_masks": {
+        "0": 396,
+        "1": 4320,
+        "16": 1524,
+        "3": 194914,
+        "5": 192062
+      },
+      "gzip_bytes": 2070,
+      "policy": "SAT",
+      "records": 393216,
+      "sha256": "ded2ad8eb1c0c1283aa337b0bbeee0a9f70db9a29e8f7afa53262b41501c2633",
+      "src": "bf16"
+    },
+    {
+      "bytes": 3072,
+      "coverage": {
+        "inf": 2,
+        "negative_zero": 1,
+        "positive_zero": 1,
+        "qnan": 4,
+        "snan": 2,
+        "sticky_only": 78,
+        "tie_even_lower": 4,
+        "tie_odd_lower": 4,
+        "zero_minsub_tie": 2
+      },
+      "dst": "mx_e2m3",
+      "file": "scalar-fpnew_e5m2-mx_e2m3-SAT.gz",
+      "flag_masks": {
+        "0": 252,
+        "16": 36,
+        "3": 624,
+        "5": 624
+      },
+      "gzip_bytes": 182,
+      "policy": "SAT",
+      "records": 1536,
+      "sha256": "a9444ceaea5c8ba8fec13a183fa4e7d1e4c3e7fa95ae0d350bdc443fbce4c7d5",
+      "src": "fpnew_e5m2"
+    },
+    {
+      "bytes": 3072,
+      "coverage": {
+        "UF_at_min_normal_results": 6,
+        "inf": 2,
+        "negative_zero": 1,
+        "positive_zero": 1,
+        "qnan": 8,
+        "snan": 6,
+        "sticky_only": 32,
+        "subnormal_normal_tie": 2,
+        "tie_even_lower": 8,
+        "tie_odd_lower": 8,
+        "zero_minsub_tie": 2
+      },
+      "dst": "mx_e2m3",
+      "file": "scalar-fpnew_e4m3-mx_e2m3-SAT.gz",
+      "flag_masks": {
+        "0": 396,
+        "16": 84,
+        "3": 576,
+        "5": 480
+      },
+      "gzip_bytes": 263,
+      "policy": "SAT",
+      "records": 1536,
+      "sha256": "ad2e901745413d8ab026d94c9cde830f2ffaa5f53b1c8c936e753f45426e0458",
+      "src": "fpnew_e4m3"
+    },
+    {
+      "bytes": 3072,
+      "coverage": {
+        "inf": 2,
+        "negative_zero": 1,
+        "positive_zero": 1,
+        "qnan": 4,
+        "snan": 2,
+        "sticky_only": 78,
+        "tie_even_lower": 4,
+        "tie_odd_lower": 4,
+        "zero_minsub_tie": 2
+      },
+      "dst": "mx_e2m3",
+      "file": "scalar-mx_e5m2-mx_e2m3-SAT.gz",
+      "flag_masks": {
+        "0": 252,
+        "16": 36,
+        "3": 624,
+        "5": 624
+      },
+      "gzip_bytes": 182,
+      "policy": "SAT",
+      "records": 1536,
+      "sha256": "a9444ceaea5c8ba8fec13a183fa4e7d1e4c3e7fa95ae0d350bdc443fbce4c7d5",
+      "src": "mx_e5m2"
+    },
+    {
+      "bytes": 3072,
+      "coverage": {
+        "UF_at_min_normal_results": 6,
+        "negative_zero": 1,
+        "positive_zero": 1,
+        "qnan": 2,
+        "sticky_only": 32,
+        "subnormal_normal_tie": 2,
+        "tie_even_lower": 8,
+        "tie_odd_lower": 8,
+        "zero_minsub_tie": 2
+      },
+      "dst": "mx_e2m3",
+      "file": "scalar-mx_e4m3-mx_e2m3-SAT.gz",
+      "flag_masks": {
+        "0": 384,
+        "16": 12,
+        "3": 576,
+        "5": 564
+      },
+      "gzip_bytes": 256,
+      "policy": "SAT",
+      "records": 1536,
+      "sha256": "5cb322387096fd2972e3c536b5bb2f289e1befe42ca065385d340585499536e0",
+      "src": "mx_e4m3"
+    },
+    {
+      "bytes": 768,
+      "coverage": {
+        "negative_zero": 1,
+        "positive_zero": 1,
+        "tie_even_lower": 4,
+        "tie_odd_lower": 4,
+        "zero_minsub_tie": 2
+      },
+      "dst": "mx_e2m3",
+      "file": "scalar-mx_e3m2-mx_e2m3-SAT.gz",
+      "flag_masks": {
+        "0": 240,
+        "3": 48,
+        "5": 96
+      },
+      "gzip_bytes": 145,
+      "policy": "SAT",
+      "records": 384,
+      "sha256": "f6efbf7e65cfa09ca049d6166ad09efb3ecf17541e7dd4ca02a65748cc619e7b",
+      "src": "mx_e3m2"
+    },
+    {
+      "bytes": 768,
+      "coverage": {
+        "negative_zero": 1,
+        "positive_zero": 1
+      },
+      "dst": "mx_e2m3",
+      "file": "scalar-mx_e2m3-mx_e2m3-SAT.gz",
+      "flag_masks": {
+        "0": 384
+      },
+      "gzip_bytes": 123,
+      "policy": "SAT",
+      "records": 384,
+      "sha256": "ed0c4402a7f4ba0ad85e7679d7e08d275aee262cf153b3c975587e7cbd17094b",
+      "src": "mx_e2m3"
+    },
+    {
+      "bytes": 192,
+      "coverage": {
+        "negative_zero": 1,
+        "positive_zero": 1
+      },
+      "dst": "mx_e2m3",
+      "file": "scalar-mx_e2m1-mx_e2m3-SAT.gz",
+      "flag_masks": {
+        "0": 96
+      },
+      "gzip_bytes": 63,
+      "policy": "SAT",
+      "records": 96,
+      "sha256": "9bc2b7e3dcb9b76d2575ec86edc6d33408c12652d9b88f2bbe7f7c154587c832",
+      "src": "mx_e2m1"
+    },
+    {
+      "bytes": 3072,
+      "coverage": {
+        "UF_at_min_normal_results": 16,
+        "binade_tie": 2,
+        "positive_zero": 1,
+        "sticky_only": 32,
+        "subnormal_normal_tie": 2,
+        "tie_even_lower": 16,
+        "tie_odd_lower": 16,
+        "zero_minsub_tie": 2
+      },
+      "dst": "mx_e2m3",
+      "file": "scalar-mx_int8-mx_e2m3-SAT.gz",
+      "flag_masks": {
+        "0": 192,
+        "1": 686,
+        "3": 658
+      },
+      "gzip_bytes": 349,
+      "policy": "SAT",
+      "records": 1536,
+      "sha256": "afc5394d8752074c01ce2001c96a12faf2739b15c1bcbb0caa53ae296f5a58b5",
+      "src": "mx_int8"
+    },
+    {
+      "bytes": 264840,
+      "coverage": {
+        "UF_at_min_normal_results": 14,
+        "inf": 2,
+        "negative_zero": 1,
+        "positive_zero": 1,
+        "qnan": 26,
+        "snan": 58,
+        "sticky_only": 15756,
+        "tie_even_lower": 8,
+        "tie_odd_lower": 4,
+        "zero_minsub_tie": 2
+      },
+      "dst": "mx_e2m3",
+      "file": "scalar-fp32-mx_e2m3-SAT.gz",
+      "flag_masks": {
+        "0": 288,
+        "1": 1368,
+        "16": 504,
+        "3": 65586,
+        "5": 64674
+      },
+      "gzip_bytes": 1029,
+      "policy": "SAT",
+      "records": 132420,
+      "sha256": "f55ee24d2a7266cc191fd438556b8869d48fd9f13be31bac2135634e9c323b82",
+      "src": "fp32"
+    },
+    {
+      "bytes": 786432,
+      "coverage": {
+        "UF_at_min_normal_results": 2048,
+        "binade_tie": 4,
+        "inf": 2,
+        "negative_zero": 1,
+        "overflow_tie": 2,
+        "positive_zero": 1,
+        "qnan": 1024,
+        "snan": 1022,
+        "sticky_only": 33212,
+        "subnormal_normal_tie": 2,
+        "tie_even_lower": 34,
+        "tie_odd_lower": 34,
+        "zero_minsub_tie": 2
+      },
+      "dst": "mx_e2m1",
+      "file": "scalar-fp16-mx_e2m1-SAT.gz",
+      "flag_masks": {
+        "0": 108,
+        "1": 36792,
+        "16": 12276,
+        "3": 182250,
+        "5": 161790
+      },
+      "gzip_bytes": 1627,
+      "policy": "SAT",
+      "records": 393216,
+      "sha256": "b7010771e308968aedd459e75d3d6c02b5ed9faecda4195419a53aaf72c23505",
+      "src": "fp16"
+    },
+    {
+      "bytes": 786432,
+      "coverage": {
+        "UF_at_min_normal_results": 256,
+        "binade_tie": 4,
+        "inf": 2,
+        "negative_zero": 1,
+        "overflow_tie": 2,
+        "positive_zero": 1,
+        "qnan": 128,
+        "snan": 126,
+        "sticky_only": 39484,
+        "subnormal_normal_tie": 2,
+        "tie_even_lower": 258,
+        "tie_odd_lower": 258,
+        "zero_minsub_tie": 2
+      },
+      "dst": "mx_e2m1",
+      "file": "scalar-bf16-mx_e2m1-SAT.gz",
+      "flag_masks": {
+        "0": 108,
+        "1": 4536,
+        "16": 1524,
+        "3": 194794,
+        "5": 192254
+      },
+      "gzip_bytes": 1572,
+      "policy": "SAT",
+      "records": 393216,
+      "sha256": "352b7dc506a19f90c08fbbf65502d302748bbf1ff2cd8da662f904b7b2b87f7b",
+      "src": "bf16"
+    },
+    {
+      "bytes": 3072,
+      "coverage": {
+        "UF_at_min_normal_results": 8,
+        "binade_tie": 4,
+        "inf": 2,
+        "negative_zero": 1,
+        "overflow_tie": 2,
+        "positive_zero": 1,
+        "qnan": 4,
+        "snan": 2,
+        "sticky_only": 94,
+        "subnormal_normal_tie": 2,
+        "tie_even_lower": 34,
+        "tie_odd_lower": 34,
+        "zero_minsub_tie": 2
+      },
+      "dst": "mx_e2m1",
+      "file": "scalar-fpnew_e5m2-mx_e2m1-SAT.gz",
+      "flag_masks": {
+        "0": 108,
+        "1": 72,
+        "16": 36,
+        "3": 690,
+        "5": 630
+      },
+      "gzip_bytes": 164,
+      "policy": "SAT",
+      "records": 1536,
+      "sha256": "33f1c3f2e9d199d84468e3f3ec492a0110b51e107e6e7eaa2dc1e20ce14d7a50",
+      "src": "fpnew_e5m2"
+    },
+    {
+      "bytes": 3072,
+      "coverage": {
+        "UF_at_min_normal_results": 16,
+        "binade_tie": 4,
+        "inf": 2,
+        "negative_zero": 1,
+        "overflow_tie": 2,
+        "positive_zero": 1,
+        "qnan": 8,
+        "snan": 6,
+        "sticky_only": 64,
+        "subnormal_normal_tie": 2,
+        "tie_even_lower": 18,
+        "tie_odd_lower": 18,
+        "zero_minsub_tie": 2
+      },
+      "dst": "mx_e2m1",
+      "file": "scalar-fpnew_e4m3-mx_e2m1-SAT.gz",
+      "flag_masks": {
+        "0": 108,
+        "1": 216,
+        "16": 84,
+        "3": 634,
+        "5": 494
+      },
+      "gzip_bytes": 198,
+      "policy": "SAT",
+      "records": 1536,
+      "sha256": "467462cffe2ebd935fadce21edc75e11a36c11a8c71bd0fa0a36d4426aa3da0c",
+      "src": "fpnew_e4m3"
+    },
+    {
+      "bytes": 3072,
+      "coverage": {
+        "UF_at_min_normal_results": 8,
+        "binade_tie": 4,
+        "inf": 2,
+        "negative_zero": 1,
+        "overflow_tie": 2,
+        "positive_zero": 1,
+        "qnan": 4,
+        "snan": 2,
+        "sticky_only": 94,
+        "subnormal_normal_tie": 2,
+        "tie_even_lower": 34,
+        "tie_odd_lower": 34,
+        "zero_minsub_tie": 2
+      },
+      "dst": "mx_e2m1",
+      "file": "scalar-mx_e5m2-mx_e2m1-SAT.gz",
+      "flag_masks": {
+        "0": 108,
+        "1": 72,
+        "16": 36,
+        "3": 690,
+        "5": 630
+      },
+      "gzip_bytes": 164,
+      "policy": "SAT",
+      "records": 1536,
+      "sha256": "33f1c3f2e9d199d84468e3f3ec492a0110b51e107e6e7eaa2dc1e20ce14d7a50",
+      "src": "mx_e5m2"
+    },
+    {
+      "bytes": 3072,
+      "coverage": {
+        "UF_at_min_normal_results": 16,
+        "binade_tie": 4,
+        "negative_zero": 1,
+        "overflow_tie": 2,
+        "positive_zero": 1,
+        "qnan": 2,
+        "sticky_only": 64,
+        "subnormal_normal_tie": 2,
+        "tie_even_lower": 20,
+        "tie_odd_lower": 20,
+        "zero_minsub_tie": 2
+      },
+      "dst": "mx_e2m1",
+      "file": "scalar-mx_e4m3-mx_e2m1-SAT.gz",
+      "flag_masks": {
+        "0": 96,
+        "1": 216,
+        "16": 12,
+        "3": 634,
+        "5": 578
+      },
+      "gzip_bytes": 193,
+      "policy": "SAT",
+      "records": 1536,
+      "sha256": "f8567b30032250173be49b216de2b0ba092c4e8cc5781d3eb9ee438ac70461f0",
+      "src": "mx_e4m3"
+    },
+    {
+      "bytes": 768,
+      "coverage": {
+        "UF_at_min_normal_results": 8,
+        "binade_tie": 4,
+        "negative_zero": 1,
+        "overflow_tie": 2,
+        "positive_zero": 1,
+        "sticky_only": 2,
+        "subnormal_normal_tie": 2,
+        "tie_even_lower": 12,
+        "tie_odd_lower": 12,
+        "zero_minsub_tie": 2
+      },
+      "dst": "mx_e2m1",
+      "file": "scalar-mx_e3m2-mx_e2m1-SAT.gz",
+      "flag_masks": {
+        "0": 96,
+        "1": 72,
+        "3": 114,
+        "5": 102
+      },
+      "gzip_bytes": 142,
+      "policy": "SAT",
+      "records": 384,
+      "sha256": "86324f63079a4828a73a9268a56f50c180f3bf49ccb62a5a3fc94e40bb2b07f2",
+      "src": "mx_e3m2"
+    },
+    {
+      "bytes": 768,
+      "coverage": {
+        "UF_at_min_normal_results": 8,
+        "binade_tie": 4,
+        "negative_zero": 1,
+        "overflow_tie": 2,
+        "positive_zero": 1,
+        "subnormal_normal_tie": 2,
+        "tie_even_lower": 8,
+        "tie_odd_lower": 8,
+        "zero_minsub_tie": 2
+      },
+      "dst": "mx_e2m1",
+      "file": "scalar-mx_e2m3-mx_e2m1-SAT.gz",
+      "flag_masks": {
+        "0": 96,
+        "1": 208,
+        "3": 66,
+        "5": 14
+      },
+      "gzip_bytes": 160,
+      "policy": "SAT",
+      "records": 384,
+      "sha256": "b141af0671f230faf3c03dab1fe3ead5470f20808916d2a42b4f8272becd65a2",
+      "src": "mx_e2m3"
+    },
+    {
+      "bytes": 192,
+      "coverage": {
+        "negative_zero": 1,
+        "positive_zero": 1
+      },
+      "dst": "mx_e2m1",
+      "file": "scalar-mx_e2m1-mx_e2m1-SAT.gz",
+      "flag_masks": {
+        "0": 96
+      },
+      "gzip_bytes": 53,
+      "policy": "SAT",
+      "records": 96,
+      "sha256": "9f012fc54f3e8306132a108c46d8e4883ba17c9ef4afe33c4428b5449bf2ef20",
+      "src": "mx_e2m1"
+    },
+    {
+      "bytes": 3072,
+      "coverage": {
+        "UF_at_min_normal_results": 64,
+        "binade_tie": 2,
+        "positive_zero": 1,
+        "sticky_only": 56,
+        "subnormal_normal_tie": 2,
+        "tie_even_lower": 4,
+        "tie_odd_lower": 4,
+        "zero_minsub_tie": 2
+      },
+      "dst": "mx_e2m1",
+      "file": "scalar-mx_int8-mx_e2m1-SAT.gz",
+      "flag_masks": {
+        "0": 48,
+        "1": 806,
+        "3": 682
+      },
+      "gzip_bytes": 128,
+      "policy": "SAT",
+      "records": 1536,
+      "sha256": "549920bb09166596466d513f077f9d7f1b295ab27ee3f4d1fa15bae9300f30fa",
+      "src": "mx_int8"
+    },
+    {
+      "bytes": 264840,
+      "coverage": {
+        "UF_at_min_normal_results": 72,
+        "binade_tie": 4,
+        "inf": 2,
+        "negative_zero": 1,
+        "overflow_tie": 2,
+        "positive_zero": 1,
+        "qnan": 26,
+        "snan": 58,
+        "sticky_only": 15400,
+        "subnormal_normal_tie": 2,
+        "tie_even_lower": 258,
+        "tie_odd_lower": 258,
+        "zero_minsub_tie": 2
+      },
+      "dst": "mx_e2m1",
+      "file": "scalar-fp32-mx_e2m1-SAT.gz",
+      "flag_masks": {
+        "0": 108,
+        "1": 1518,
+        "16": 504,
+        "3": 65600,
+        "5": 64690
+      },
+      "gzip_bytes": 683,
+      "policy": "SAT",
+      "records": 132420,
+      "sha256": "de73b115737c96f82a943b343b40e663f08f12f047ef7affdd998ce300b94db9",
+      "src": "fp32"
+    },
+    {
+      "bytes": 786432,
+      "coverage": {
+        "inf": 2,
+        "negative_zero": 1,
+        "positive_zero": 1,
+        "qnan": 1024,
+        "snan": 1022,
+        "sticky_only": 17920,
+        "tie_even_lower": 1024,
+        "tie_odd_lower": 1024
+      },
+      "dst": "mx_int8",
+      "file": "scalar-fp16-mx_int8-SAT.gz",
+      "flag_masks": {
+        "0": 1542,
+        "1": 195062,
+        "16": 196612
+      },
+      "gzip_bytes": 4093,
+      "policy": "SAT",
+      "records": 393216,
+      "sha256": "2d210f58b6125a543092a5ca6497fa9955f1a5d31ce094b1fea5b91b5fa9dc1c",
+      "src": "fp16"
+    },
+    {
+      "bytes": 786432,
+      "coverage": {
+        "inf": 2,
+        "negative_zero": 1,
+        "positive_zero": 1,
+        "qnan": 128,
+        "snan": 126,
+        "sticky_only": 30720,
+        "tie_even_lower": 128,
+        "tie_odd_lower": 128
+      },
+      "dst": "mx_int8",
+      "file": "scalar-bf16-mx_int8-SAT.gz",
+      "flag_masks": {
+        "0": 1542,
+        "1": 195069,
+        "16": 196605
+      },
+      "gzip_bytes": 3534,
+      "policy": "SAT",
+      "records": 393216,
+      "sha256": "9a6ca5595ccc4acdff92a2d458a368beb23ffba57a0b1e1f4248f339ba3047d8",
+      "src": "bf16"
+    },
+    {
+      "bytes": 3072,
+      "coverage": {
+        "inf": 2,
+        "negative_zero": 1,
+        "positive_zero": 1,
+        "qnan": 4,
+        "snan": 2,
+        "sticky_only": 54,
+        "tie_even_lower": 4,
+        "tie_odd_lower": 4
+      },
+      "dst": "mx_int8",
+      "file": "scalar-fpnew_e5m2-mx_int8-SAT.gz",
+      "flag_masks": {
+        "0": 294,
+        "1": 480,
+        "16": 762
+      },
+      "gzip_bytes": 208,
+      "policy": "SAT",
+      "records": 1536,
+      "sha256": "107f511a371d1f37d6d2f13091e4ab5e6fd92aef470cc9d766c3eb136275c7bf",
+      "src": "fpnew_e5m2"
+    },
+    {
+      "bytes": 3072,
+      "coverage": {
+        "inf": 2,
+        "negative_zero": 1,
+        "positive_zero": 1,
+        "qnan": 8,
+        "snan": 6,
+        "sticky_only": 4,
+        "tie_even_lower": 8,
+        "tie_odd_lower": 8
+      },
+      "dst": "mx_int8",
+      "file": "scalar-fpnew_e4m3-mx_int8-SAT.gz",
+      "flag_masks": {
+        "0": 486,
+        "1": 288,
+        "16": 762
+      },
+      "gzip_bytes": 316,
+      "policy": "SAT",
+      "records": 1536,
+      "sha256": "6646caeb8db1d319b17697a3003d6ddc87609a940fba8a59c6a69d1f884bb1f2",
+      "src": "fpnew_e4m3"
+    },
+    {
+      "bytes": 3072,
+      "coverage": {
+        "inf": 2,
+        "negative_zero": 1,
+        "positive_zero": 1,
+        "qnan": 4,
+        "snan": 2,
+        "sticky_only": 54,
+        "tie_even_lower": 4,
+        "tie_odd_lower": 4
+      },
+      "dst": "mx_int8",
+      "file": "scalar-mx_e5m2-mx_int8-SAT.gz",
+      "flag_masks": {
+        "0": 294,
+        "1": 480,
+        "16": 762
+      },
+      "gzip_bytes": 208,
+      "policy": "SAT",
+      "records": 1536,
+      "sha256": "107f511a371d1f37d6d2f13091e4ab5e6fd92aef470cc9d766c3eb136275c7bf",
+      "src": "mx_e5m2"
+    },
+    {
+      "bytes": 3072,
+      "coverage": {
+        "negative_zero": 1,
+        "positive_zero": 1,
+        "qnan": 2,
+        "sticky_only": 4,
+        "tie_even_lower": 8,
+        "tie_odd_lower": 8
+      },
+      "dst": "mx_int8",
+      "file": "scalar-mx_e4m3-mx_int8-SAT.gz",
+      "flag_masks": {
+        "0": 486,
+        "1": 288,
+        "16": 762
+      },
+      "gzip_bytes": 313,
+      "policy": "SAT",
+      "records": 1536,
+      "sha256": "f76dde91263e36c761f778fefa8331cc8628d59f43bf6e51ca3e315e606efb2a",
+      "src": "mx_e4m3"
+    },
+    {
+      "bytes": 768,
+      "coverage": {
+        "negative_zero": 1,
+        "positive_zero": 1
+      },
+      "dst": "mx_int8",
+      "file": "scalar-mx_e3m2-mx_int8-SAT.gz",
+      "flag_masks": {
+        "0": 198,
+        "16": 186
+      },
+      "gzip_bytes": 114,
+      "policy": "SAT",
+      "records": 384,
+      "sha256": "93ad57131e1d038dd664365b6a5bcf88cd6f1df990b714dc45e88821a79f627d",
+      "src": "mx_e3m2"
+    },
+    {
+      "bytes": 768,
+      "coverage": {
+        "negative_zero": 1,
+        "positive_zero": 1
+      },
+      "dst": "mx_int8",
+      "file": "scalar-mx_e2m3-mx_int8-SAT.gz",
+      "flag_masks": {
+        "0": 198,
+        "16": 186
+      },
+      "gzip_bytes": 107,
+      "policy": "SAT",
+      "records": 384,
+      "sha256": "14e90a3657b72d82dffd3f232db543d18f1f890384e1b77746f4a2015662fc02",
+      "src": "mx_e2m3"
+    },
+    {
+      "bytes": 192,
+      "coverage": {
+        "negative_zero": 1,
+        "positive_zero": 1
+      },
+      "dst": "mx_int8",
+      "file": "scalar-mx_e2m1-mx_int8-SAT.gz",
+      "flag_masks": {
+        "0": 54,
+        "16": 42
+      },
+      "gzip_bytes": 52,
+      "policy": "SAT",
+      "records": 96,
+      "sha256": "8036feae7ce7f536ae02f83f5b63b8365fa51d4b3e92a452bf4c343ad41ac8c3",
+      "src": "mx_e2m1"
+    },
+    {
+      "bytes": 3072,
+      "coverage": {
+        "positive_zero": 1
+      },
+      "dst": "mx_int8",
+      "file": "scalar-mx_int8-mx_int8-SAT.gz",
+      "flag_masks": {
+        "0": 1536
+      },
+      "gzip_bytes": 436,
+      "policy": "SAT",
+      "records": 1536,
+      "sha256": "35a6d96134112ee56269b4b1d89b976639bf10ecf2df0e030580b35b64717b4a",
+      "src": "mx_int8"
+    },
+    {
+      "bytes": 264840,
+      "coverage": {
+        "inf": 2,
+        "negative_zero": 1,
+        "positive_zero": 1,
+        "qnan": 26,
+        "snan": 58,
+        "sticky_only": 10906,
+        "tie_even_lower": 42,
+        "tie_odd_lower": 40
+      },
+      "dst": "mx_int8",
+      "file": "scalar-fp32-mx_int8-SAT.gz",
+      "flag_masks": {
+        "0": 342,
+        "1": 65922,
+        "16": 66156
+      },
+      "gzip_bytes": 1316,
+      "policy": "SAT",
+      "records": 132420,
+      "sha256": "d0bd194dc0e223b57ad6f0add23fa861e55552f18b55674a6e839d5ee47ad28b",
+      "src": "fp32"
+    },
+    {
+      "bytes": 1966080,
+      "coverage": {
+        "inf": 2,
+        "negative_zero": 1,
+        "positive_zero": 1,
+        "qnan": 1024,
+        "snan": 1022
+      },
+      "dst": "fp32",
+      "file": "scalar-fp16-fp32-IEEE.gz",
+      "flag_masks": {
+        "0": 387084,
+        "16": 6132
+      },
+      "gzip_bytes": 86643,
+      "policy": "IEEE",
+      "records": 393216,
+      "sha256": "43c4d312669d0351a30b847601fdb4b71f3751f69bca68847a9b4a5c27b0feca",
+      "src": "fp16"
+    },
+    {
+      "bytes": 1966080,
+      "coverage": {
+        "inf": 2,
+        "negative_zero": 1,
+        "positive_zero": 1,
+        "qnan": 128,
+        "snan": 126
+      },
+      "dst": "fp32",
+      "file": "scalar-bf16-fp32-IEEE.gz",
+      "flag_masks": {
+        "0": 392460,
+        "16": 756
+      },
+      "gzip_bytes": 114907,
+      "policy": "IEEE",
+      "records": 393216,
+      "sha256": "8ac5a6ad2a7a159b375e9f6dc865618fae3967c9c4cbb5563ed20a63c18f6284",
+      "src": "bf16"
+    },
+    {
+      "bytes": 7680,
+      "coverage": {
+        "inf": 2,
+        "negative_zero": 1,
+        "positive_zero": 1,
+        "qnan": 4,
+        "snan": 2
+      },
+      "dst": "fp32",
+      "file": "scalar-fpnew_e5m2-fp32-IEEE.gz",
+      "flag_masks": {
+        "0": 1524,
+        "16": 12
+      },
+      "gzip_bytes": 399,
+      "policy": "IEEE",
+      "records": 1536,
+      "sha256": "72e9bc6413a609c1e8186e8ab4e0862825018593081c432bd413d06358b3a68b",
+      "src": "fpnew_e5m2"
+    },
+    {
+      "bytes": 7680,
+      "coverage": {
+        "inf": 2,
+        "negative_zero": 1,
+        "positive_zero": 1,
+        "qnan": 8,
+        "snan": 6
+      },
+      "dst": "fp32",
+      "file": "scalar-fpnew_e4m3-fp32-IEEE.gz",
+      "flag_masks": {
+        "0": 1500,
+        "16": 36
+      },
+      "gzip_bytes": 405,
+      "policy": "IEEE",
+      "records": 1536,
+      "sha256": "f008d2fec98c818c675192912405eb851ee4b3f1295da29e864ff4dc1dc72f6c",
+      "src": "fpnew_e4m3"
+    },
+    {
+      "bytes": 7680,
+      "coverage": {
+        "inf": 2,
+        "negative_zero": 1,
+        "positive_zero": 1,
+        "qnan": 4,
+        "snan": 2
+      },
+      "dst": "fp32",
+      "file": "scalar-mx_e5m2-fp32-IEEE.gz",
+      "flag_masks": {
+        "0": 1524,
+        "16": 12
+      },
+      "gzip_bytes": 399,
+      "policy": "IEEE",
+      "records": 1536,
+      "sha256": "72e9bc6413a609c1e8186e8ab4e0862825018593081c432bd413d06358b3a68b",
+      "src": "mx_e5m2"
+    },
+    {
+      "bytes": 7680,
+      "coverage": {
+        "negative_zero": 1,
+        "positive_zero": 1,
+        "qnan": 2
+      },
+      "dst": "fp32",
+      "file": "scalar-mx_e4m3-fp32-IEEE.gz",
+      "flag_masks": {
+        "0": 1536
+      },
+      "gzip_bytes": 409,
+      "policy": "IEEE",
+      "records": 1536,
+      "sha256": "8727e2b3777523c93ba7d7a9914572a9e21dac3ed97ba15f76bd349c9c243093",
+      "src": "mx_e4m3"
+    },
+    {
+      "bytes": 1920,
+      "coverage": {
+        "negative_zero": 1,
+        "positive_zero": 1
+      },
+      "dst": "fp32",
+      "file": "scalar-mx_e3m2-fp32-IEEE.gz",
+      "flag_masks": {
+        "0": 384
+      },
+      "gzip_bytes": 129,
+      "policy": "IEEE",
+      "records": 384,
+      "sha256": "85c4055f019171c3215273cb268721a411236716089f4e4701bed083df3c738a",
+      "src": "mx_e3m2"
+    },
+    {
+      "bytes": 1920,
+      "coverage": {
+        "negative_zero": 1,
+        "positive_zero": 1
+      },
+      "dst": "fp32",
+      "file": "scalar-mx_e2m3-fp32-IEEE.gz",
+      "flag_masks": {
+        "0": 384
+      },
+      "gzip_bytes": 142,
+      "policy": "IEEE",
+      "records": 384,
+      "sha256": "e6b11cb4d8390d987ddaa04efdfe119e7ddb24b0b44136e42b67bb5afc98e4b8",
+      "src": "mx_e2m3"
+    },
+    {
+      "bytes": 480,
+      "coverage": {
+        "negative_zero": 1,
+        "positive_zero": 1
+      },
+      "dst": "fp32",
+      "file": "scalar-mx_e2m1-fp32-IEEE.gz",
+      "flag_masks": {
+        "0": 96
+      },
+      "gzip_bytes": 57,
+      "policy": "IEEE",
+      "records": 96,
+      "sha256": "53c81143de10aca1f9764293a050e215e9f0da525192dd71364662a6276ff05e",
+      "src": "mx_e2m1"
+    },
+    {
+      "bytes": 7680,
+      "coverage": {
+        "positive_zero": 1
+      },
+      "dst": "fp32",
+      "file": "scalar-mx_int8-fp32-IEEE.gz",
+      "flag_masks": {
+        "0": 1536
+      },
+      "gzip_bytes": 509,
+      "policy": "IEEE",
+      "records": 1536,
+      "sha256": "ba426ad82eb2127949e4a8e2a3f4e1388de98c693bbbebeab323d9de78d34c74",
+      "src": "mx_int8"
+    },
+    {
+      "bytes": 662100,
+      "coverage": {
+        "inf": 2,
+        "negative_zero": 1,
+        "positive_zero": 1,
+        "qnan": 26,
+        "snan": 58
+      },
+      "dst": "fp32",
+      "file": "scalar-fp32-fp32-IEEE.gz",
+      "flag_masks": {
+        "0": 132072,
+        "16": 348
+      },
+      "gzip_bytes": 47681,
+      "policy": "IEEE",
+      "records": 132420,
+      "sha256": "5669a2bcb5093e29ce23ea38667222559f7230a035dc99389a9b7b530e44966e",
+      "src": "fp32"
+    }
+  ],
+  "scaled": [
+    {
+      "bytes": 202878,
+      "dst": "fp16",
+      "file": "scaled-fp16-IEEE.gz",
+      "gzip_bytes": 13556,
+      "hi": 17,
+      "lo": -26,
+      "policy": "IEEE",
+      "precision": 8,
+      "records": 67626,
+      "sha256": "7a38f7e43c14358b44df4df4dc90d108a08c374be118e2adc5061c162e9beedb"
+    },
+    {
+      "bytes": 1221246,
+      "dst": "bf16",
+      "file": "scaled-bf16-IEEE.gz",
+      "gzip_bytes": 101364,
+      "hi": 129,
+      "lo": -135,
+      "policy": "IEEE",
+      "precision": 8,
+      "records": 407082,
+      "sha256": "c2cf428e9b800a6a2ec59f10316ba8dbe28822cca589b6599e76883bc6173ce6"
+    },
+    {
+      "bytes": 110676,
+      "dst": "fpnew_e5m2",
+      "file": "scaled-fpnew_e5m2-IEEE.gz",
+      "gzip_bytes": 2526,
+      "hi": 17,
+      "lo": -18,
+      "policy": "IEEE",
+      "precision": 8,
+      "records": 55338,
+      "sha256": "3991a3892f21c12f0859f37033afd7a6976b0781f762a71db07f6611b745e8a5"
+    },
+    {
+      "bytes": 64596,
+      "dst": "fpnew_e4m3",
+      "file": "scaled-fpnew_e4m3-IEEE.gz",
+      "gzip_bytes": 2458,
+      "hi": 9,
+      "lo": -11,
+      "policy": "IEEE",
+      "precision": 8,
+      "records": 32298,
+      "sha256": "e79b0fc56988de273a811b8e4358ab9dcce3b943f5b0a83651a9b49fb4e40719"
+    },
+    {
+      "bytes": 884820,
+      "dst": "mx_e5m2",
+      "file": "scaled-mx_e5m2-SAT.gz",
+      "gzip_bytes": 4321,
+      "hi": 17,
+      "lo": -18,
+      "policy": "SAT",
+      "precision": 11,
+      "records": 442410,
+      "sha256": "b35d2ce931042b5110c0706c1a5b11d473eb48bd8bbf31ce8559b3ce66ba03f8"
+    },
+    {
+      "bytes": 884820,
+      "dst": "mx_e5m2",
+      "file": "scaled-mx_e5m2-OVF.gz",
+      "gzip_bytes": 4326,
+      "hi": 17,
+      "lo": -18,
+      "policy": "OVF",
+      "precision": 11,
+      "records": 442410,
+      "sha256": "5e7d09d64de619d63f72f89305d4e05ef36ea55035933e64dec783e972160b3e"
+    },
+    {
+      "bytes": 540756,
+      "dst": "mx_e4m3",
+      "file": "scaled-mx_e4m3-SAT.gz",
+      "gzip_bytes": 3674,
+      "hi": 10,
+      "lo": -11,
+      "policy": "SAT",
+      "precision": 11,
+      "records": 270378,
+      "sha256": "12db243315e292eb4fa1d5ee41e6856ceee87815223a32cd0ac0a94bdf00858c"
+    },
+    {
+      "bytes": 540756,
+      "dst": "mx_e4m3",
+      "file": "scaled-mx_e4m3-OVF.gz",
+      "gzip_bytes": 3673,
+      "hi": 10,
+      "lo": -11,
+      "policy": "OVF",
+      "precision": 11,
+      "records": 270378,
+      "sha256": "569388e5a810e6b8eb273bbea47166f354eb18377a9d7cfcded43ff5bbc48933"
+    },
+    {
+      "bytes": 319572,
+      "dst": "mx_e3m2",
+      "file": "scaled-mx_e3m2-SAT.gz",
+      "gzip_bytes": 1327,
+      "hi": 6,
+      "lo": -6,
+      "policy": "SAT",
+      "precision": 11,
+      "records": 159786,
+      "sha256": "1eaa83b725c38d0f20303f8a0553930ca60740d67659e53adcfced4b50478076"
+    },
+    {
+      "bytes": 245844,
+      "dst": "mx_e2m3",
+      "file": "scaled-mx_e2m3-SAT.gz",
+      "gzip_bytes": 1176,
+      "hi": 4,
+      "lo": -5,
+      "policy": "SAT",
+      "precision": 11,
+      "records": 122922,
+      "sha256": "e97e0841879536fc4335d8ff096fa118d3afb056c676328886e5ecb535b8de06"
+    },
+    {
+      "bytes": 196692,
+      "dst": "mx_e2m1",
+      "file": "scaled-mx_e2m1-SAT.gz",
+      "gzip_bytes": 599,
+      "hi": 4,
+      "lo": -3,
+      "policy": "SAT",
+      "precision": 11,
+      "records": 98346,
+      "sha256": "201fd12de6657e210e92890e86ad7736a8603851de18dbe9aa56772dd57562c6"
+    },
+    {
+      "bytes": 270420,
+      "dst": "mx_int8",
+      "file": "scaled-mx_int8-SAT.gz",
+      "gzip_bytes": 3244,
+      "hi": 2,
+      "lo": -8,
+      "policy": "SAT",
+      "precision": 11,
+      "records": 135210,
+      "sha256": "a21036269b3f6efcbb1b2dd87d0400e70d22dd0d73314a60b4fe4979dddb2d3f"
+    },
+    {
+      "bytes": 2158290,
+      "dst": "fp32",
+      "file": "scaled-fp32-IEEE.gz",
+      "gzip_bytes": 123705,
+      "hi": 129,
+      "lo": -151,
+      "policy": "IEEE",
+      "precision": 8,
+      "records": 431658,
+      "sha256": "bd65dc43eed2520d94f2272e72e0443171d93099dab6927bda1fc06dfa9ce6b7"
+    }
+  ],
+  "schema": "mx-reference-conversions-v1"
+}

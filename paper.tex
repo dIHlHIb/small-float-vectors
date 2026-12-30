@@ -1,0 +1,161 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor}
+\usepackage[unicode,colorlinks=true,urlcolor=blue!50!black,pdftitle={Underflow at the minimum normal},pdfauthor={dIHlHIb}]{hyperref}
+\definecolor{ink}{RGB}{24,70,92}
+\pagestyle{plain}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\head}[1]{\par\vspace{4pt}{\large\bfseries\color{ink}#1}\par}
+\newcommand{\topline}[1]{{\normalfont\small\color{ink}SMALL FLOAT VECTORS\hfill #1}\par\vspace{-7pt}{\color{ink}\rule{\linewidth}{0.6pt}}\par}
+\newcommand{\src}[2]{\href{#1}{#2}}
+\begin{document}
+\topline{01 \quad Finding}
+{\LARGE\bfseries Underflow at the minimum normal\par}
+{\normalfont dIHlHIb\quad Technical note \quad Version 1.0}
+
+\head{Prior work}
+The \src{https://docs.riscv.org/reference/isa/v20250508/unpriv/bfloat16.html}{RISC-V BF16 specification, section 23.3.2.6.1}, explains why a rounded normal can carry underflow. \src{https://sourceware.org/legacy-ml/libc-alpha/2012-10/msg00900.html}{A 2012 glibc discussion} covers software. \src{https://www.jhauser.us/arithmetic/TestFloat.html}{TestFloat} generates flagged tests. An \src{https://doi.org/10.3390/electronics14193924}{FP8 SoftFloat extension} supports five flags. \src{https://github.com/yeoshuyi/VeriFloat}{VeriFloat} provides a configurable oracle and vectors, and \src{https://arxiv.org/abs/2606.09686v3}{Golden Ruler} gives format conformance packs.
+\src{https://arxiv.org/abs/2602.15965}{FLoPS} and \src{https://arxiv.org/abs/2609.19352}{FloatLib} formalize floating-point reasoning in Lean.
+Our contribution is a particular exhaustive count, a small set of regression inputs and indexed answers across the scale choices below. We found no prior count for this product of domains.
+
+\head{What a result-only test misses}
+Suppose a circuit sets the underflow flag (UF) for floating results exactly when storage is inexact and the delivered magnitude is below the minimum normal. Our profile also requires inexact storage, but tests tininess after rounding to destination precision with an unrestricted exponent. \src{https://doi.org/10.1109/IEEESTD.2019.8766229}{IEEE 754-2019, \S7.5} allows either before or after rounding for binary operations. RISC-V selects after rounding. \src{https://www.opencompute.org/documents/ocp-8-bit-floating-point-specification-ofp8-revision-1-0-2023-12-01-pdf-1}{OCP FP8} does not require flags.
+
+\textbf{Theorem.} In the profile on page 2, the shortcut misses exactly
+\textbf{1,131,854} required flags among \textbf{4,496,759,808} conversion requests.
+Every missed result has magnitude equal to the destination's minimum normal.
+The count includes six rounding modes and each setting of every supplied scale byte. Distinct settings count separately, even when they describe the same value.
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+MX endpoints & Requests & Missed flags & Test inputs\\
+\midrule
+Neither & 3,947,520 & 1,216 & 16\\
+One & 1,623,908,352 & 415,244 & 132\\
+Both & 2,868,903,936 & 715,394 & 120\\
+\midrule
+Total & 4,496,759,808 & 1,131,854 & 268\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\head{A pair of tests}
+Round BF16 to the IEEE-style E4M3 layout, nearest with ties to even.
+The hexadecimal words \texttt{3c70} and \texttt{3c78} both give \texttt{08}.
+The first lands half a subnormal step below the minimum normal before
+rounding. It needs flags \texttt{03} (UF and inexact). The second is a quarter
+step below and needs only \texttt{01} (inexact).
+The file \texttt{edge.csv} contains one positive test for each affected
+combination of input format, output format, policy and mode. Here a
+positive test means a required UF, regardless of the input sign.
+
+\head{Who can use it}
+An engineer verifying a mixed-precision conversion unit can compare result
+bits and fresh flags against stored answers, with separate profiles for two
+different E4M3 encodings.
+
+\newpage
+\topline{02 \quad Model and proof}
+\head{Request domain}
+The four ordinary input layouts are IEEE-style E5M2, E4M3, binary16 and BF16.
+The ordinary outputs add binary32. Every ordinary endpoint has scale byte 127.
+The six MX layouts are E5M2, E4M3 with only the top magnitude reserved for NaN,
+finite E3M2, E2M3, E2M1 and signed INT8 in units of $1/64$.
+Their layouts follow the \src{https://www.opencompute.org/documents/ocp-microscaling-formats-mx-v1-0-spec-final-pdf/}{OCP MX 1.0} conventions detailed in \texttt{FORMAT.md}.
+Each MX endpoint takes its own byte. Bytes 0 through 254 multiply the element by
+$2^{s-127}$. Byte 255 poisons the endpoint. Neither poison, zero nor nonfinite
+inputs can cause a miss. Include all of them in the denominator.
+
+Each MX FP8 destination allows saturation and a separate overflow policy.
+The other MX outputs saturate. Fixed-point output never sets UF. Floating
+outputs use gradual underflow. We apply the six modes and flags in
+\texttt{FORMAT.md} across these profiles. Thus the number of requests is
+\[
+ 6\left(2\cdot65536+2\cdot256+256(3\cdot256+2\cdot64+16)\right)
+ (5+8\cdot256).
+\]
+
+\head{Two rounding grids}
+For a floating target with $m\ge1$ trailing bits let $n=2^m$, let $N$ be the
+least positive normal and put $\delta=N/n$. For exact magnitude $x$ below
+$N$, let $g=N-x$. A miss requires $N-\delta<x<N$. For $x\le N-\delta$, even rounding outward cannot pass the representable
+point $N-\delta$. For $x\ge N$, precision rounding cannot give a tiny result. For $N-\delta<x<N$, storage has step
+$\delta$ and precision rounding with unlimited exponent has step $\delta/2$.
+Both grids have an even code at $N$. Hence the following conditions are exact.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Mode & Gap giving a miss\\
+\midrule
+Nearest, ties even or away (RNE, RMM) & $\delta/4 < g \le \delta/2$\\
+Toward $+\infty$ (RUP), positive & $\delta/2\le g <\delta$\\
+Toward $-\infty$ (RDN), negative & $\delta/2\le g <\delta$\\
+Other directions, toward zero, odd & empty\\
+\bottomrule
+\end{tabular}
+\end{center}
+For nearest rounding, the tie on the coarser grid reaches $N$, while the
+tie on the finer grid is already normal. Outward rounding reaches $N$ on
+the coarse grid for every interior point. The fine grid stays tiny through
+its last exact point below $N$. Truncation cannot reach $N$, and jamming
+an inexact value to odd cannot give its even code. All the listed points
+are inexact in storage. This proves the criterion including the endpoints.
+
+\head{Counting scale pairs}
+For an unscaled source binade $[2^e,2^{e+1})$ and $N=2^t$, only
+$s_a-s_b=t-1-e$ can work. Write $d=|t-1-e|$.
+The multiplicity is $\max(0,255-d)$ with two MX endpoints, $[d\le127]$
+with one, and $[d=0]$ otherwise. These are the lengths of the intersections
+of the allowed byte intervals after shifting one of them.
+
+\newpage
+\topline{03 \quad Enumeration and checks}
+\head{Finite sum}
+An input binade of $B$ equally spaced magnitudes has distance index
+$j=1,\ldots,B$ from its open upper endpoint. After the required shift,
+$g=jN/(2B)$. Write $c=1$ when the final code is missing (top MX E4M3
+binade), else $c=0$. The gap conditions on page 2 give the following
+numbers per sign, with $[z]_+=\max(0,z)$.
+\begin{align*}
+ A(B,n,c) &= [\lfloor B/n\rfloor-\max(c,\lfloor B/(2n)\rfloor)]_+ ,\\
+ D(B,n,c) &= [\lfloor(2B-1)/n\rfloor-\max(c,\lfloor(B-1)/n\rfloor)]_+ .
+\end{align*}
+Indeed nearest gives $B<2jn$ and $jn\le B$. Outward gives $B\le jn<2B$.
+Both imply $j\le B$ since $n\ge2$. When $B<n$ both vanish for these
+power-of-two sizes.
+
+For a source with $f$ fraction bits and least normal exponent $a$, the
+subnormal binades have exponents $a-f+i$ with $B=2^i$ for $0\le i<f$.
+Normal binades have $B=2^f$. INT8 uses $a=0$, $f=6$ and one full normal
+binade. Its additional negative endpoint has magnitude 2 and cannot
+contribute since scaling leaves it a power of two. Multiply each term by
+the scale multiplicity and the number of output policies. Summing gives
+$A_{\rm tot}=152,673$ and $D_{\rm tot}=260,581$. Two nearest modes take
+both signs and each directed mode takes one, proving the count
+$4A_{\rm tot}+2D_{\rm tot}=1,131,854$.
+
+\head{Independent checks}
+\texttt{intervals.py} searches sorted raw magnitudes for each scale
+difference. Independently, \texttt{census.py} locates stored results bearing
+UF at the minimum normal and counts their preimages. The two checks agree
+in all $10\cdot13\cdot6$ cells. For indexed lookup a nonzero significand
+is aligned exactly. Only exponents far below half a quantum or beyond
+overflow are clamped. See \texttt{FORMAT.md}. The command \texttt{sh check.sh}
+checks the counts, stored answers, tests and Lean file.
+
+\head{Formal scope and limits}
+Lean 4.19 proves the two-grid equivalence, binade substitution and integer
+bounds, and evaluates the displayed sums and domain size in the kernel.
+The identification of formats with the parameters, coverage by binades,
+scale multiplicities and the connection to the programs are paper
+arguments. No hardware is verified. The count is a property of a defined
+test space and gives no device failure probability. Wide arithmetic pairs
+and FP32 source conversions are sampled.
+
+{\small \textbf{Disclosure.} Proofs, programs and text were produced with heavy
+use of AI systems. An independent AI review re-derived the proof and checked
+the counts with a separate computation. No human expert or journal has
+reviewed this work. Text CC BY 4.0. Code and data MIT.}
+\end{document}

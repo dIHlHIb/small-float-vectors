@@ -1,0 +1,142 @@
+{
+  "division-bf16": {
+    "inputs": 8542,
+    "results": 51252,
+    "sha256": "8f7b20a7e9d3265dfc36845c2c12dbe14d184ce6b50a58e95b0ab4c4bc29de41"
+  },
+  "division-fp16": {
+    "inputs": 1376,
+    "results": 8256,
+    "sha256": "b6a62ba8548c8b77ef8fd8220d20d81932b9f78a8fec868d9f7ee8f7c755517b"
+  },
+  "division-fp32": {
+    "inputs": 8545,
+    "results": 51270,
+    "sha256": "e4103d04a01734e729f8a7ca6123c6437411612c404a530a537e7c58a49f55df"
+  },
+  "division-fpnew_e4m3": {
+    "inputs": 65536,
+    "results": 393216,
+    "sha256": "04a4dba03f27538cf36c5c110197ced0cc246ddb566c5eec7e093b431ea81fc0"
+  },
+  "division-fpnew_e5m2": {
+    "inputs": 65536,
+    "results": 393216,
+    "sha256": "edc543bab13181290c1c9a152bcb5332435efb21b0b2c14c1a953a0062f82d42"
+  },
+  "dots-boundaries": {
+    "inputs": 212,
+    "results": 1272,
+    "sha256": "ad88af8fcfc5262c787edf8648b4cdfb559f61b2d77e5da5d405ea685b758587"
+  },
+  "dots-exhaustive": {
+    "inputs": 196608,
+    "results": 1179648,
+    "sha256": "0f94ab58d4ae0e47d3e3800f9b6701a05c90e1c7367a549505559c4da2641d82"
+  },
+  "dots-stratified": {
+    "inputs": 2576,
+    "results": 15456,
+    "sha256": "87a17407068edf8a3e6ecdeca7aca0b3d489b40c9ae9b837b921ba84d566806a"
+  },
+  "integer-f2i_bf16": {
+    "inputs": 65536,
+    "results": 1572864,
+    "sha256": "2625b5ddf12310872d5631f89ba5bb8a796b500333658c509efb47607f5f8d20"
+  },
+  "integer-f2i_fp16": {
+    "inputs": 65536,
+    "results": 1572864,
+    "sha256": "331c320832e214682339d0a04782418d715d251bfb6718ed261aa0927ac70a37"
+  },
+  "integer-f2i_fp32": {
+    "inputs": 2057,
+    "results": 49368,
+    "sha256": "540a1a66327dde3db2bbed475420a0e8acee70d2a047df68157abbe3b3ab8006"
+  },
+  "integer-f2i_fp64": {
+    "inputs": 2945,
+    "results": 70680,
+    "sha256": "3dd6185e1106d6219f825734e43cbf904167dc4f6928a44aea351f20dc3dca8a"
+  },
+  "integer-f2i_fpnew_e4m3": {
+    "inputs": 256,
+    "results": 6144,
+    "sha256": "a4bc431b344a52c1c8cf36a019ba0f985fbd728e81ba7a5128546aaaf159a99d"
+  },
+  "integer-f2i_fpnew_e5m2": {
+    "inputs": 256,
+    "results": 6144,
+    "sha256": "0410709d87b3f3a8ae54268bf3a561512c4337df4c232d137d7dfd11a1c175f3"
+  },
+  "integer-i2f_L": {
+    "inputs": 4077,
+    "results": 146772,
+    "sha256": "c4c98c158492fa343ee91528d2c3f87a816a5d472c55debd4c85c3c684edaabc"
+  },
+  "integer-i2f_LU": {
+    "inputs": 2060,
+    "results": 74160,
+    "sha256": "0fe8625eb3a555a9133b78c92622660b3db590efd5424892c5d03df5c003bb2b"
+  },
+  "integer-i2f_W": {
+    "inputs": 1598,
+    "results": 57528,
+    "sha256": "90f67f44bee50927c788a2bd04e74cbd228e0ba641cc8938f93d8454374f7953"
+  },
+  "integer-i2f_WU": {
+    "inputs": 819,
+    "results": 29484,
+    "sha256": "aabcb5b4ad8745b2a5503b23841ae7a6d8dfec688adbd1c53c1497033d5d0100"
+  },
+  "minmax-bf16": {
+    "inputs": 10498,
+    "results": 41992,
+    "sha256": "9600582929b01300caebe16f41b5ea30a82aeb77e732e6f8572d8a1faf7f3f28"
+  },
+  "minmax-fp16": {
+    "inputs": 1988,
+    "results": 7952,
+    "sha256": "d9cb6bac982d63e88c231f05c5827dfa4500885fa5661251e1b24c7ef046e393"
+  },
+  "minmax-fp32": {
+    "inputs": 10514,
+    "results": 42056,
+    "sha256": "071b0c6cda9b91ba2e3fb584765a89a07adfe6322c542be6096ea4412a02faf2"
+  },
+  "minmax-fpnew_e4m3": {
+    "inputs": 65536,
+    "results": 262144,
+    "sha256": "39365e4585d00b7405464214bf10311d7971c257c9f4aaf340029e1ddc790faa"
+  },
+  "minmax-fpnew_e5m2": {
+    "inputs": 65536,
+    "results": 262144,
+    "sha256": "1dc4b003258e0ff85c9dbb911187f5b7275f73d2109da2c5039fe4460850be5d"
+  },
+  "multiply-bf16": {
+    "inputs": 8588,
+    "results": 51528,
+    "sha256": "52aca83737db308f9d0b5c23053f949fac6dd2bc6f74275d8cbf6093ed6c2a15"
+  },
+  "multiply-fp16": {
+    "inputs": 1424,
+    "results": 8544,
+    "sha256": "6735c05094cac69a4c06d60bf9c8bc6051dfce45da26ec5b8a7dc800358e30cd"
+  },
+  "multiply-fp32": {
+    "inputs": 8592,
+    "results": 51552,
+    "sha256": "3feefd576c4d29106916e04b2ebac6320f62f2867900b421f5cdcf0c20cb2e63"
+  },
+  "multiply-fpnew_e4m3": {
+    "inputs": 65536,
+    "results": 393216,
+    "sha256": "c15cf70520b69585dc26bdb2f2b45d74004f96d5be3ce15ce1b0181cc4687f4e"
+  },
+  "multiply-fpnew_e5m2": {
+    "inputs": 65536,
+    "results": 393216,
+    "sha256": "5a672f93d2ecd71b01abd92e37cf0b815f22401bc62533ba8d1e5a49800c7ce7"
+  }
+}

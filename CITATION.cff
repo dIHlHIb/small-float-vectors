@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite this software and its accompanying note."
+type: software
+title: "Small float vectors and a census of underflow at the minimum normal"
+authors:
+  - name: "dIHlHIb"
+version: "1.0.0"
+license:
+  - MIT
+  - CC-BY-4.0
+keywords:
+  - FP8
+  - BF16
+  - FP16
+  - floating-point arithmetic
+  - hardware verification
